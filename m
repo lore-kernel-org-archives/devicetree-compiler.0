@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795810533;
-	b=XP9ChgQusxOHFX02qo76Ubt+42GY6ZU0/f0Xy9DNjq3rB0DaL8VwBrm1991WAZ1d3w3L
-	 eal6WaPiKt38lcB47GnIPGg+18fX3K2Viy89mUINIjtIymfRRHLSC/dS13ryiYAioIc+e
-	 6LCwhRZ7Mqmsx5m8uw1WJDUkmWy6Y5tnnr9PJvSw328wf+ttmCBW3xcRKrj4TjTy0b/RU
-	 qAOC0OBwtEk/oUc2HcRXfeVchbFqoI0w9QjRKbNaVSydINdmsZHDtM1glLQE+oWY2mF1w
-	 rEI7gdosEIR/COB949kyTxz8TO12HdPzjj5yOxsZpGteeCX51/93spAcDfGHCAH0vzg==
+	t=1796078916;
+	b=Zubal7FjyVB4ouXwuvfaMMyMmmLVHDf0co7QmqwbSc8rPpHZtqT6v51eQm49WM+LsMFj
+	 qSR+zBtRGk8YJfxqHr/WM1QsT/xINq6cQ3/gR8r9b+B/4DkSkWctqAIxZliWWzeIi2d2R
+	 oUcVXD3dVtfHPGRamfoFnjHfvc8xlR2XFEEae5slu27Hs0VfWMSXRIfU48hQ7LCsov8y+
+	 dh/BIqVyCQP7naicgNwNzw+DvThrhaDeZwf683Saau3Nc+HOLYLdbYpY4ixrLmufFhBBg
+	 XvDDpvd8eJEPhuFHMj54MoYCoLH4dpWNVtEUFtAHWYgT/kzdurrYniGZb4x/rE/OK0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795810533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dxQjYPWRqc5QczCMFPbnNY5JZVvP1qj4qebfuXGo/90=;
-	b=ro10NMqtZOMpOymKpZ7aKW8kRGI9tFb2cFFZitlzisO6NjyQcHcLEzbIXKWqf9W9+x0e
-	 CjfDe/4JtSCRf4bCK3EtZGM+ARhiN2/Csj+Mxt6rQQ5uNaoCKNeNOeQoIxh7o6Yli5geE
-	 RcuDTYyEB4AwuZUjr8cmL/CfLGJvdTg6eaUHSJoA2NM4nM1+FZQu9KJ4bU9vIjzRNsj5E
-	 gMTjOGHBgcetlj7Vy+C3ICnIePi5CJuMxHdjnhOM9kVKSbMKJaKVqZJ7llHt/VeXPh19P
-	 1GNw+9bvfqRxuBFSO84ExE8mLw1UfHjwNYcflCVjTf46utQTjSVLkTLI59iUTlBO7nA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
+	b=xerwFTXFM2zgtTlAQXfGcTFrK8gz2DB5iHen0GKvGLEb0vTSFtJDOClE+BcK8aX+0COj
+	 5Fk09gIlChP+Wba2AuoSJVP14M3cOgo4ftDZdl4M8g3de6/v53weD88/ByQh2kEk9sU1/
+	 diWf3zxM/GlVNa+wQqaVHjnamjCvk6xo29UfS+VvfqD1X8rsEzx18mm79QWCYFespW0VZ
+	 pAsz0J3n/pO+CvC3XpaZkvqiFBeFj+NwoixzNJpcpW2z6DJfy+pbHYIxHd375e/E6xlNR
+	 PTq//S2v3aBs2ASlPwoNHcotqLmBTQlwjAA3AvL+eZaTmBNMJZ06Zs6CrNNPPewcLNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="BQhI/tlQ";
-	arc=none smtp.remote-ip=209.85.167.180
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=EktCZAkQ;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42160606A31C
-	for <devicetree-compiler@vger.kernel.org>; Fri, 27 Nov 2026 20:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42160606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754DF606A31A
+	for <Devicetree-compiler@vger.kernel.org>; Mon, 30 Nov 2026 22:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754DF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=BQhI/tlQ
-Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-51f2e9e6987so6349435b6e.1
-        for <devicetree-compiler@vger.kernel.org>; Fri, 27 Nov 2026 12:15:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=EktCZAkQ
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so2022391066b.1
+        for <Devicetree-compiler@vger.kernel.org>; Mon, 30 Nov 2026 14:48:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1795810532; x=1796415332; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dxQjYPWRqc5QczCMFPbnNY5JZVvP1qj4qebfuXGo/90=;
-        b=BQhI/tlQBNIGduRDbFsf590tSkGaxAZc7dKc+xm+aSpubICNNyiS93MOmJSsto8fjs
-         e77j/tUcK1NhFWtn14sL1c9O92jM2ANxRH8mxoUhjc6mrp3AOSBKlvlFERYfxlB/4dCW
-         2MUxuNTVIYEZvgxuoGr8mIqrpA1Bg+4t1mukY=
+        d=chromium.org; s=google; t=1796078915; x=1796683715; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
+        b=EktCZAkQDpbLBiKzAn4QIWVePcOrmTboZI7izAUI7SZ9u74kLVmsWSU/11M/sobnPz
+         JxoejDbx1hHpFhSYk/1UcKdt5nJtCrwDpzlTI9j9MXqdOiJ3qUQ0N4MEMQyLARYbYBAe
+         ppgDBrBHkQm6DI98478pfksogscaOXZLKY0J4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795810532; x=1796415332;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dxQjYPWRqc5QczCMFPbnNY5JZVvP1qj4qebfuXGo/90=;
-        b=20/49yk7inZe9pUAZ5lFtaTcSXLd439JnZAEEFsP09nX6gFhyx1FQsDcY8LXsZqVIK
-         RYpH+dI3yqUb76jkK8j12IYgMN86ERD5/p9wQriAcsGlKJgyBlx363rEousf+PtJ6mmd
-         wvPy59wDBWWHozldeuG5EdnRIACl6t+rL/Al4LgwR879D7Mc/Ig8P210sqtFGjvBze6j
-         ok0fIki47pXoF4PJ1GKLB6jK+YktGjtLvRVGY9aRTIi0caDuYskQQhCmON+n1P3GOMdh
-         otv3qLrtkFvA5pagH0bn+PUSY4g70M1stEsFKkMRItaEsv/86sIxEFRk2KrrA5a5eg7M
-         GiyQ==
-X-Gm-Message-State: APuU4Z8lSLWnxPKFrgMbSk6JmXsBeVK3c0hascobywZ1+pfSSJ/LsEje
-	vWrDUH40btH6UBsbySHhzZdTLEERek28XHmL5WTi9w/iM2H0CKcj7iAJHk1CwrojAB7jr+JzDcJ
-	cHGyrFA==
-X-Gm-Gg: AZFdTZfV2x/oAmitYDD4k4wLHJs9zIzz7b9n12+a4ABVFWVTzZRmJEj4FXT/0i3sP4s
-	3KtA4dEzLMAoo62joW90KzoVyYi6/qOix89Oji6DRaxxgXLKvwIJ9oTN8rB7aoUq4UbWxW3U50u
-	PovGVtdbCP46e2C4lDCV3+Yqx5nG4xUFliLl73sx5a8HWxAsdV4JQV3JgzG3vUZW56z3WIlbLtp
-	Ib3DrYo+f3e7/Y5BK/eywyopqka8zHRcAJusrupn2rf7D8w6jFNFoqSc9i0ktqBQefqRQsifPt7
-	IEsrkkHP1a05mMVM3yQw05d3SHwFlDezgX8nIMj439hGpRbM8GzaxsFdIII91hp/zqdvaWuVMqY
-	NTPE+/0dB3vUllUXAG7U2tlzS8G3AO0ryqhIXRQydU720dkEUpsPnB7rHVfVhdzNBcY+rz4F4Hs
-	ilEidagpzMbJLAAeUiMxQk/riAOCsyrDG6coRioUrN7zEE+SHr5iscssZdgyrUyb6l5wssSCLK+
-	dUF2bGx80vclXnEuCufk1iRDGunJZXDVDDatRXzOYYYHKJXzjImFg3CGYyy7EQe5G+9XmiXJ/M3
-	0i2GXY9PpIeRMYw5T/hXAfj2u7EuNQZEOdxqhgzyEclerJWZgb5Id2YwNAP5z7i7h1uegL0sM61
-	CRwTLGr21AAGGhw/dPUWR
-X-Received: by 2002:a05:6808:2f19:b0:4f4:e6eb:1283 with SMTP id 5614622812f47-57a0b8505d7mr17858310b6e.28.1795810531938;
-        Fri, 27 Nov 2026 12:15:31 -0800 (PST)
-Received: from chromium.org (c-75-70-42-118.hsd1.co.comcast.net. [75.70.42.118])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35e5ab03sm18881561b6e.16.2026.11.27.12.15.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 27 Nov 2026 12:15:31 -0800 (PST)
-From: Simon Glass <sjg@chromium.org>
-To: Devicetree Compiler <devicetree-compiler@vger.kernel.org>
-Cc: David Gibson <david@gibson.dropbear.id.au>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Simon Glass <sjg@chromium.org>
-Subject: [PATCH v6 6/6] dtc: Allow a label on the first source layer
-Date: Fri, 27 Nov 2026 13:14:49 -0700
-Message-ID: <20261127201457.1837712-7-sjg@chromium.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261127201457.1837712-1-sjg@chromium.org>
-References: <20261127201457.1837712-1-sjg@chromium.org>
+        d=1e100.net; s=20260707; t=1796078915; x=1796683715;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
+        b=ugjhuX+KG0NJMk6hI22zzBvL41n/uScBHNQIk1Z/mK45qDnq1sVjmReGr/LhlFXBjb
+         VarFzim14e10fXWCfb1xpYTv/btIXOiVGUSwxQfLCr/EaqfzQymknwv4jLHlpnd9IbGX
+         KgkGc+7bwQz6AgVhFKKjZyKJYO1+euChzlh0VBtNn7RWziO3lbDX3+N3Yps5PJ1ii4P9
+         t4hTOY6o1x3rDAd9IcOg2MKQ88S5YiEyXIFJI6mH8AmyhlnASy1GXuMYKgYEGBrt2Dfu
+         YlFxTnzSBzQPPDLryse9o8CdkRsezZrMGIwdVXS72PucTZFb4zIExmFm0hquJsdIyRSF
+         jg+A==
+X-Gm-Message-State: APuU4Z/lacbvGk/2X5Dgvz+mrZKwCEWama9UrUgBbKwP24YQUOBzoNuX
+	2m8jjbDNea6OETBBHDu3oW3LGICazE5VHOHRx564/UCs9++hLMuqE/EANx4NRDciLe+pzF/ePRm
+	HSf/iraN7
+X-Gm-Gg: AZFdTZcbDvY/6dsol5jPDm/gGGfUEWJAxhZv2GibWr/3DgvpDiB8S4mWAlCrP7ANHLZ
+	KkVnlHiHojBJL9p6/TyrJIJoT50xKHcTqBlSZ1s5Cibl/WcLqE4PmpKb/p4US7i2oEAKKX/Y0bo
+	GdXVwT55RmVd/Ulv4tX9FY9Y2GTylZm03mTqu66GEvGaszZ4IoAc1d9yhJxUUEUI9He4XWDdWuw
+	A9ZMm1hE9imBG95JtKdskpZDsTnyAPRE4i4yULzFwoVT0G2idBbk38nP4Cg1zyvnzsv6IuaOgMd
+	s51kB+LCRGpXdBVnu5IgNND1xseuUw6iYNw5eZkfpH6BFm7sfLXK0iCIdDiptHCWpkr0YjjrBpm
+	zAwGiHpetyqfjJBajn1nTrku8VLmco7yTK5+os4Gj23njg8bknBTTflJw4toezvKV07/lWSeF71
+	/k9FBe65yjZoLbpvVnx3kjG2lVcxZEheWWnW0gzR6xf09GSFw0U+MQ9skvgRRFOjOBxmrN4xrNC
+	+I5aCIHDd+FBIexFASRjV9sXc+UZlxImiGxhAHEzV7UZddo18ivfjs+M8UepM7VmG6El1sWyJYs
+	+GJ5KyrwYQj4vcV6SbWGBVeNOTSdwn8FfQgp/MV0hCs4nupCVvMYhBZWQr0buLSfrQRE
+X-Received: by 2002:a17:907:3dac:b0:c51:9b3f:454 with SMTP id a640c23a62f3a-c519b3f096bmr1639823366b.18.1796078914895;
+        Mon, 30 Nov 2026 14:48:34 -0800 (PST)
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com. [209.85.221.43])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad00232sm1226110766b.12.2026.11.30.14.48.32
+        for <Devicetree-compiler@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 14:48:33 -0800 (PST)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-490d59c3edaso7590327f8f.1
+        for <Devicetree-compiler@vger.kernel.org>; Mon, 30 Nov 2026 14:48:32 -0800 (PST)
+X-Received: by 2002:a05:6000:3113:b0:499:527f:ce55 with SMTP id
+ ffacd0b85a97d-4aa5ab78750mr87878471f8f.27.1796078911753; Mon, 30 Nov 2026
+ 14:48:31 -0800 (PST)
 X-Mailing-List: devicetree-compiler@vger.kernel.org
 List-Id: <devicetree-compiler.vger.kernel.org>
 List-Post: <mailto:devicetree-compiler@vger.kernel.org>
@@ -96,262 +92,76 @@ List-Unsubscribe: <mailto:devicetree-compiler+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree-compiler+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261113210918.356261-1-dianders@chromium.org>
+ <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid> <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
+In-Reply-To: <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
+From: Doug Anderson <dianders@chromium.org>
+Date: Mon, 30 Nov 2026 14:48:20 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
+X-Gm-Features: Aa3M54oVtwFpV1BjmhnosWdZKgkOLNAKOr7D5qThX-H3WY7nrZl05pl_ud2TjQU
+Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
+ sc7180-trogdor.fitconfig FIT config file
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Michal Simek <michal.simek@amd.com>
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Julius Werner <jwerner@chromium.org>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
+	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	cros-qcom-dts-watchers@chromium.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In a plugin, a label on the first source layer, as in
-label: &ref { ... };, gives a syntax error, although a later source
-layer accepts it.
+Konrad,
 
-Add an optional label, maybe_label, to the grammar rule for this,
-passing the label to merge_first_ref(), which adds it to the
-__overlay__ node, as for a later source layer. Use maybe_label for a
-later source layer too, so its labelled and unlabelled rules become one.
-Outside a plugin, this gives the same 'Label or path ... not found'
-error as &ref { ... }; does.
+On Fri, Nov 27, 2026 at 4:13=E2=80=AFAM Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com> wrote:
+>
+> On 11/13/26 10:09 PM, Douglas Anderson wrote:
+> > Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
+> > SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
+> > FIT image to be built with:
+> >
+> >   make \
+> >     FIT_CONFIG=3Dqcom/sc7180-trogdor.fitconfig \
+> >     FIT_COMPRESSION=3Dlz4 \
+> >     FIT_FACTOR_DTBS=3D1 \
+> >     image.fit
+> >
+> > Having an in-tree `.fitconfig` configuration file for Trogdor produces =
+a
+> > FIT image matching what downstream ChromeOS build scripts
+> > programmatically generate, makes it easy to use `fdtfactor` on the
+> > Trogdor kernel image, serves as a template for future Chromebooks (whic=
+h
+> > could encode board/SKU matching metadata in configuration match subnode=
+s
+> > rather than combinatorial `compatible` strings), and helps community
+> > users building upstream kernels for `sc7180-trogdor` devices.
+> >
+> > Signed-off-by: Douglas Anderson <dianders@chromium.org>
+> > ---
+>
+> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-A memreserve can also have a label. With the memreserves rule being
-right-recursive, the parser must decide whether the memreserves have
-ended when it sees the label, before it knows which this is. Make the
-rule left-recursive to avoid this conflict, building the list with
-add_reserve_entry(), and drop chain_reserve_entry() which is no longer
-used. The memreserves stay in the same order, since each one is now
-added to the end of the list, rather than the start.
+Thanks for the Ack! One thing I just realized is that I messed up and
+totally disregarded Michal's feedback from v1 [1], where he said:
 
-The comment about $<flags>-1 names nonterminals which no longer exist.
-Correct it and put it once above the devicetree rule, rather than in
-only some of the actions which rely on it.
+> I would consider in this case to put it to any folder. There are a lot of
+> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO b=
+etter
+> structure.
 
-Add merge-first-labelled.dts to check this, along with
-merge-first-labelled-missing.dts for the error outside a plugin.
+I don't have a strong opinion either way. Do you? If I put it in a
+sub-folder, do you have an opinion of what you'd like it called?
 
-Suggested-by: David Gibson <david@gibson.dropbear.id.au>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Simon Glass <sjg@chromium.org>
----
+Thanks!
 
-Changes in v6:
-- Add new patch to allow a label on the first source layer
 
- dtc-parser.y                           | 44 +++++++++++---------------
- dtc.h                                  |  2 --
- livetree.c                             | 14 +++-----
- tests/merge-first-labelled-missing.dts |  6 ++++
- tests/merge-first-labelled.dts         | 10 ++++++
- tests/run_tests.sh                     | 13 ++++++++
- 6 files changed, 52 insertions(+), 37 deletions(-)
- create mode 100644 tests/merge-first-labelled-missing.dts
- create mode 100644 tests/merge-first-labelled.dts
-
-diff --git a/dtc-parser.y b/dtc-parser.y
-index 4a6da6d..2ccd4ab 100644
---- a/dtc-parser.y
-+++ b/dtc-parser.y
-@@ -76,6 +76,7 @@ extern bool treesource_error;
- %type <prop> propdef
- %type <proplist> proplist
- %type <labelref> dt_ref
-+%type <labelref> maybe_label
- 
- %type <node> devicetree
- %type <node> nodedef
-@@ -133,9 +134,9 @@ memreserves:
- 		{
- 			$$ = NULL;
- 		}
--	| memreserve memreserves
-+	| memreserves memreserve
- 		{
--			$$ = chain_reserve_entry($1, $2);
-+			$$ = add_reserve_entry($1, $2);
- 		}
- 	;
- 
-@@ -153,6 +154,19 @@ memreserve:
- 
- dt_ref: DT_LABEL_REF | DT_PATH_REF;
- 
-+maybe_label:
-+	  /* empty */
-+		{
-+			$$ = NULL;
-+		}
-+	| DT_LABEL
-+	;
-+
-+/*
-+ * The actions which check for a plugin rely on the rule being always:
-+ *   headers memreserves devicetree
-+ * so $<flags>-1 is what we want (headers)
-+ */
- devicetree:
- 	  '/' nodedef
- 		{
-@@ -162,22 +176,17 @@ devicetree:
- 		{
- 			$$ = merge_nodes($1, $3);
- 		}
--	| dt_ref nodedef
-+	| maybe_label dt_ref nodedef
- 		{
- 			struct source_layer *layer;
- 
--			layer = build_layer_ref(NULL, $1, &@1, $2);
--			/*
--			 * We rely on the rule being always:
--			 *   versioninfo plugindecl memreserves devicetree
--			 * so $-1 is what we want (plugindecl)
--			 */
-+			layer = build_layer_ref($1, $2, &@2, $3);
- 			if (!merge_first_ref(&$$, layer,
- 					     $<flags>-1 & DTSF_PLUGIN))
- 				treesource_error = true;
- 			free_layer(layer);
- 		}
--	| devicetree DT_LABEL dt_ref nodedef
-+	| devicetree maybe_label dt_ref nodedef
- 		{
- 			struct source_layer *layer;
- 
-@@ -187,21 +196,6 @@ devicetree:
- 			free_layer(layer);
- 			$$ = $1;
- 		}
--	| devicetree dt_ref nodedef
--		{
--			struct source_layer *layer;
--
--			layer = build_layer_ref(NULL, $2, &@2, $3);
--			/*
--			 * We rely on the rule being always:
--			 *   versioninfo plugindecl memreserves devicetree
--			 * so $-1 is what we want (plugindecl)
--			 */
--			if (!merge_ref($1, layer, $<flags>-1 & DTSF_PLUGIN))
--				treesource_error = true;
--			free_layer(layer);
--			$$ = $1;
--		}
- 	| devicetree DT_DEL_NODE dt_ref ';'
- 		{
- 			struct source_layer *layer;
-diff --git a/dtc.h b/dtc.h
-index 97db4dc..1a1006c 100644
---- a/dtc.h
-+++ b/dtc.h
-@@ -313,8 +313,6 @@ struct reserve_info {
- };
- 
- struct reserve_info *build_reserve_entry(uint64_t start, uint64_t len);
--struct reserve_info *chain_reserve_entry(struct reserve_info *first,
--					 struct reserve_info *list);
- struct reserve_info *add_reserve_entry(struct reserve_info *list,
- 				       struct reserve_info *new);
- 
-diff --git a/livetree.c b/livetree.c
-index 7ade91e..895eb0f 100644
---- a/livetree.c
-+++ b/livetree.c
-@@ -421,15 +421,6 @@ struct reserve_info *build_reserve_entry(uint64_t address, uint64_t size)
- 	return new;
- }
- 
--struct reserve_info *chain_reserve_entry(struct reserve_info *first,
--					struct reserve_info *list)
--{
--	assert(first->next == NULL);
--
--	first->next = list;
--	return first;
--}
--
- struct reserve_info *add_reserve_entry(struct reserve_info *list,
- 				      struct reserve_info *new)
- {
-@@ -546,7 +537,8 @@ static bool is_ref_relative(const char *ref)
- /*
-  * Make the tree at *dtp from a first source layer which refers to a label or
-  * path, rather than being the root node. This is only valid in a plugin, where
-- * the source layer becomes an overlay fragment.
-+ * the source layer becomes an overlay fragment, with any label on its
-+ * __overlay__ node.
-  *
-  * Returns true on success, false on an error, which has been reported.
-  */
-@@ -565,6 +557,8 @@ bool merge_first_ref(struct node **dtp, struct source_layer *layer,
- 			     layer->ref);
- 		ok = false;
- 	}
-+	if (layer->label)
-+		add_label(&layer->node->labels, layer->label);
- 	/* Make a new, empty tree with a fragment@N node for the reference */
- 	*dtp = add_orphan_node(name_node(build_node(NULL, NULL, NULL), ""),
- 			       layer->node, layer->ref);
-diff --git a/tests/merge-first-labelled-missing.dts b/tests/merge-first-labelled-missing.dts
-new file mode 100644
-index 0000000..9dce5eb
---- /dev/null
-+++ b/tests/merge-first-labelled-missing.dts
-@@ -0,0 +1,6 @@
-+/dts-v1/;
-+
-+/* Only a plugin can start with a reference, even with a label */
-+newlabel: &nosuchnode {
-+	prop;
-+};
-diff --git a/tests/merge-first-labelled.dts b/tests/merge-first-labelled.dts
-new file mode 100644
-index 0000000..a6450c6
---- /dev/null
-+++ b/tests/merge-first-labelled.dts
-@@ -0,0 +1,10 @@
-+/dts-v1/;
-+/plugin/;
-+
-+/* The parser must tell a labelled memreserve from a labelled source layer */
-+mem: /memreserve/ 0x1000 0x100;
-+
-+/* A label on the first source layer goes on the __overlay__ node */
-+newlabel: &baselabel {
-+	prop;
-+};
-diff --git a/tests/run_tests.sh b/tests/run_tests.sh
-index 14a35db..72786c4 100755
---- a/tests/run_tests.sh
-+++ b/tests/run_tests.sh
-@@ -782,6 +782,8 @@ dtc_tests () {
- 	$DTC -I dts -O dtb -o /dev/null "$SRCDIR/merge-first-ref.dts"
-     run_wrap_error_msg_test "merge-first-ref-relative.dts:5.1-14 Label-relative reference label/node not supported in plugin" \
- 	$DTC -I dts -O dtb -o /dev/null "$SRCDIR/merge-first-ref-relative.dts"
-+    run_wrap_error_msg_test "merge-first-labelled-missing.dts:4.11-22 Label or path nosuchnode not found" \
-+	$DTC -I dts -O dtb -o /dev/null "$SRCDIR/merge-first-labelled-missing.dts"
-     run_wrap_error_msg_test "merge-labelled-relative.dts:8.11-31 Label-relative reference baselabel/subnode not supported in plugin" \
- 	$DTC -I dts -O dtb -o /dev/null "$SRCDIR/merge-labelled-relative.dts"
-     run_wrap_error_msg_test "merge-path-relative.dts:8.1-18 Label-relative reference baselabel/node not supported in plugin" \
-@@ -815,6 +817,12 @@ dtc_tests () {
-     run_fdtget_test "/fragment@2/__overlay__" merge-labelled-base.test.dtb \
- 	/__symbols__ newlabel3
- 
-+    # The same applies to a label on the first source layer
-+    run_dtc_test -@ -I dts -O dtb -o merge-first-labelled.test.dtb \
-+	"$SRCDIR/merge-first-labelled.dts"
-+    run_fdtget_test "/fragment@0/__overlay__" merge-first-labelled.test.dtb \
-+	/__symbols__ newlabel
-+
-     # In a plugin, &{label} is the same as &label
-     run_dtc_test -I dts -O dtb -o merge-label-braces.test.dtb \
- 	"$SRCDIR/merge-label-braces.dts"
-@@ -1219,6 +1227,11 @@ fdtoverlay_tests() {
-     run_fdtoverlay_test "/node" "/__symbols__" "newlabel3" "-ts" \
- 	merge-labelled-base-tree.test.dtb merge-labelled-target.test.dtb \
- 	merge-labelled-base.test.dtb
-+    run_dtc_test -@ -I dts -O dtb -o merge-first-labelled.test.dtb \
-+	"$SRCDIR/merge-first-labelled.dts"
-+    run_fdtoverlay_test "/node" "/__symbols__" "newlabel" "-ts" \
-+	merge-labelled-base-tree.test.dtb merge-labelled-target.test.dtb \
-+	merge-first-labelled.test.dtb
- 
-     # verify that phandles are not overwritten
-     run_dtc_test -@ -I dts -O dtb -o overlay_base_phandle.test.dtb "$SRCDIR/overlay_base_phandle.dts"
--- 
-2.43.0
-
+[1] https://lore.kernel.org/r/fed9a5f3-8da5-4755-b75f-5f9ef22b4388@amd.com/

@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313972;
-	b=eIwic0JEgHUZWYFPPfumuN1G8SaCT5U24ofkSkPIVNRQXasXmFmFspMPLCdgrijB4ZZp
-	 /729NvT+QvRdxtnlBZBIYiJz7JEIsq3TND6t0866SoPGLKtJQD+R47QKYmzWBeAgJDpZT
-	 S0XVF5I2slXsd1Inm0SjVV1PNdFT//oDSgaDSjIk0Rx/YEaw/zWiA/foKlzOY9lIO04kR
-	 8gKhY/4V5vixrPB0AnuvYpxgNV/IkVB7/tqwJHwTO9n7+eqgog3kceP+KTA0Daw0YupuQ
-	 vtf4i3FyVIG4BQ/5eVQYCHsaJUPVTbYa2JqHLDM0wtAGcNc96Eec5whUCugp0nfFZEg==
+	t=1797314210;
+	b=wX8g8X0QdlxMe1MSqGuFuzhNpXXf4f7lvFDUZyOh3DKzs/tEHhzHbiQ0UzLdZoTn4b/O
+	 zy5WldFGZA84EwWC0u0ugwuscbK4gUCOpCq0wt9VrmpBwRXATlzeaheNF0XOslGtEt1f+
+	 90fhq/BOD9GDb0UPSnHgVNli3g9S0rm90oaVSWRMF/26GIYaTS0ZMnYxbmTiRC9yogSh3
+	 La2h1LQ00K8PaOlx4h+KIu/A5dZSvkUFA5YfnohEZ0NRkOMtHJ8v7jeZmFcJ+SScqRgKs
+	 rxRGiBrb37rVw7mwOhf3xxPv/dCPwfZOdSTLIuZR9cc47jVBiJz2/0SvFRbYXFR6xSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314210;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=Wrxbg2bhyy9IpNBsu+VaLey0szvuIjcMqBL0zgkI6yY=;
-	b=oSRJ0CZ7NHLeLG7Olje8mrOf47itW6+xVoVhWYC23BJRslvi89ztX9zOrLEol/jBs0PY
-	 qeFMB0u7RLRHhgEKp39AvF4Qr6yTDPHVaGkbsf7XfUxE7M+P4Nmb8pn6vTLIJJsWs1VsL
-	 I+tEUTbrTg5AhYKtsPv1LukxGPdapkPMWefZRw6ST5sCXgBK5P1PYJh4YxdcUn7LwXKGV
-	 iuCMYVlB/JTMgJkX0bDUG6eMs/WFvSi0Mql4RE6M+aqO7nprLo59H1Cl0MCLJRI2QZrqG
-	 ry4oYah0xe2xLymhWXWO9EsPC2FE8KSPCHRgdWuQAbQHu/iDt0gFpfv9X8tVqpFsfRw==
+	bh=1GGJy8lPxeK8heOLN/MUxqCGcTdC7KOLklETcsqMspE=;
+	b=3GbC3Ayfch1zaVDqs/51nXT0aA5mBCRKU5NLB0W+olocCFw6N4n405DHC9xu+Ur4xEKS
+	 jghY8YK0TeHBipQbNzUB+7sBEvyN5AO1BOGKw8Nhj36EbcHQHWZNLbUyIIxTQ5D0QpH2F
+	 oS3Ju1jNK/GP+UJ47FzU2C9l7bS9hY9NJKojFUkTxotYgrITSa6Mpid1dHAcn/e6UKB1k
+	 0zcuHWTSgOTeA+0V1TJAs6s7BLWPJrIQc0+rPoevxjX4YkWqfBC+a8o+wNfU6GCT8H3UK
+	 GE0kcQ/Wvca72Ui9Crl2aXYM/WGiBf3rT5AK5UQRIyHwoEgZ3/8M7ICeLUqt5e42RCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gibson.dropbear.id.au;
 	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
-	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=FoTicRL8;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=cIjTJTzq;
 	arc=none smtp.remote-ip=150.107.74.76
 Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B0B606A31D;
-	Tue, 15 Dec 2026 05:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B0B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E33F606A31D;
+	Tue, 15 Dec 2026 05:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E33F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=FoTicRL8
+	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=cIjTJTzq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=gibson.dropbear.id.au; s=202612; t=1797313968;
-	bh=Wrxbg2bhyy9IpNBsu+VaLey0szvuIjcMqBL0zgkI6yY=;
+	d=gibson.dropbear.id.au; s=202612; t=1797314207;
+	bh=1GGJy8lPxeK8heOLN/MUxqCGcTdC7KOLklETcsqMspE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=FoTicRL8ECvkguqacNsMRosvEtBBMhsT2qzQX33zSwrAUi5DtXb88gDMEamkXdKw4
-	 exTAsGrQme3aV7vNxMjyo8ZGhane7IJqpxWrqeODQZgMMFBi+kr9MySzKzEFz3615p
-	 HhwfLO+MD1dsgYChI2L26fg6TfEt17XM3xA70zsPZD4Y5XBy27xA4u0IPK8/JqlNyI
-	 5XJYfSYFBKxnRYL7rbRPrVMv9NjVdVSlZ/WsaDeni1yFvo2y3aOWpKo9/HWIJOhoq+
-	 9qesZ/0VvhAGlvIXtwMVZD8zAW1/9ZXRF/38/b7W4oxRuPn6XogTxrrSekHuC+TvvJ
-	 k0ql37dbg0l2A==
+	b=cIjTJTzqTcDtgQm3vdT4W8Z+VlKIM7r4RMACdnC7JthBvyWDPgdFnGmCTeiEY74jI
+	 lEEfAr7fa4Q2dhsMHQEUgdW3ebkYSTH17QPPnQBmWfR4nSK69a8GbH1mJXaKxW1YZH
+	 wByTjKIbkd5Kr5i/2t57XyGshtzzDpkjL7eA4FyCm6FJ6loVJHI0OCv2162PaPtp00
+	 ceOdw4i2C6jC4v4hxID43FNEpo83dsmqML2F4cbXs6o5LRtRxFJuKPelvN3LaSvRt7
+	 ER81sxY16vO86B+c7UKvICdCt/E7eK/KNs5Qkna+p98sLFuzuBQntWjeLhUK7KbXsk
+	 ROA4UL4Sl82kw==
 Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
-	id 4jpR685XCWz4wJg; Tue, 15 Dec 2026 16:52:48 +1100 (AEDT)
-Date: Tue, 15 Dec 2026 16:52:43 +1100
+	id 4jpRBl5NbXz4wJG; Tue, 15 Dec 2026 16:56:47 +1100 (AEDT)
+Date: Tue, 15 Dec 2026 16:56:39 +1100
 From: David Gibson <david@gibson.dropbear.id.au>
 To: Herve Codina <herve.codina@bootlin.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
@@ -61,11 +61,10 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Ian Ray <ian.ray@gehealthcare.com>,
 	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 01/22] libfdt: Don't assume the root node is available
- at offset 0
-Message-ID: <ayDVjzC26dZ4Xl2T@gractus.seuss>
+Subject: Re: [PATCH v4 02/22] tests: Add a test for fdt_root_offset()
+Message-ID: <ayDWirKCgxXvlJNW@gractus.seuss>
 References: <20261126112239.636284-1-herve.codina@bootlin.com>
- <20261126112239.636284-2-herve.codina@bootlin.com>
+ <20261126112239.636284-3-herve.codina@bootlin.com>
 X-Mailing-List: devicetree-compiler@vger.kernel.org
 List-Id: <devicetree-compiler.vger.kernel.org>
 List-Post: <mailto:devicetree-compiler@vger.kernel.org>
@@ -76,417 +75,220 @@ List-Owner: <mailto:devicetree-compiler+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="aSMSmz9VCbgZ6A8o"
+	protocol="application/pgp-signature"; boundary="T3zE+98w8eLxAp7Z"
 Content-Disposition: inline
-In-Reply-To: <20261126112239.636284-2-herve.codina@bootlin.com>
+In-Reply-To: <20261126112239.636284-3-herve.codina@bootlin.com>
 
---aSMSmz9VCbgZ6A8o
-Content-Type: text/plain; charset=utf-8
+--T3zE+98w8eLxAp7Z
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 12:22:18PM +0100, Herve Codina wrote:
-> In several places, libfdt assumes that the root offset (i.e. the first
-> FDT_BEGIN_NODE tag) is present at offset 0 of the structure block.
+On Thu, Nov 26, 2026 at 12:22:19PM +0100, Herve Codina wrote:
+> The fdt_root_offset() function has been recently introduced.
 >=20
-> This assumption is not correct. An FDT_NOP tag can be present at offset
-> 0 and this is a legitimate case. Indeed, the device-tree specification
-> [0] defines the FDT_NOP tag as follows:
->=20
->    The FDT_NOP token will be ignored by any program parsing the device
->    tree. This token has no extra data; so it is followed immediately by
->    the next token, which can be any valid token. A property or node
->    definition in the tree can be overwritten with FDT_NOP tokens to
->    remove it from the tree without needing to move other sections of
->    the tree=E2=80=99s representation in the devicetree blob.
->=20
-> Nothing specifies a location for this tag, so it has to be simply
-> ignored. Having this tag at offset 0 doesn't make an exception; the tag
-> has to be ignored.
->=20
-> Introduce fdt_root_offset() in order to get the offset of the root node
-> (first FDT_BEGIN_NODE tag) available in an FDT blob taking care of
-> FDT_NOP tags.
->=20
-> Use this function to get the root node offset instead of looking for
-> this node at offset 0.
->=20
-> [0] https://github.com/devicetree-org/devicetree-specification/blob/main/=
-source/chapter5-flattened-format.rst?plain=3D1#L317
+> Add a specific test for this function.
+
+One nit noted below.  This can be folded into the first patch.
+
 >=20
 > Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
-Mostly looks good, but a few minor things to fix.
-
 > ---
->  libfdt/fdt.c             | 43 ++++++++++++++++++++++---
->  libfdt/fdt_ro.c          | 69 ++++++++++++++++++++++++++++++----------
->  libfdt/fdt_rw.c          |  8 ++++-
->  libfdt/libfdt.h          | 15 ++++++++-
->  libfdt/libfdt_internal.h |  2 +-
->  libfdt/version.lds       |  1 +
->  6 files changed, 113 insertions(+), 25 deletions(-)
+>  tests/.gitignore     |  1 +
+>  tests/Makefile.tests |  4 ++--
+>  tests/meson.build    |  2 ++
+>  tests/root_offset.c  | 45 +++++++++++++++++++++++++++++++++++++++++
+>  tests/run_tests.sh   |  3 +++
+>  tests/treegen.c      | 48 ++++++++++++++++++++++++++++++++++++++++++++
+>  6 files changed, 101 insertions(+), 2 deletions(-)
+>  create mode 100644 tests/root_offset.c
 >=20
-> diff --git a/libfdt/fdt.c b/libfdt/fdt.c
-> index c7cedfba..a5ec7f95 100644
-> --- a/libfdt/fdt.c
-> +++ b/libfdt/fdt.c
-> @@ -253,16 +253,49 @@ uint32_t fdt_next_tag(const void *fdt, int startoff=
-set, int *nextoffset)
->  	return tag;
+> diff --git a/tests/.gitignore b/tests/.gitignore
+> index 69693129..914699be 100644
+> --- a/tests/.gitignore
+> +++ b/tests/.gitignore
+> @@ -56,6 +56,7 @@ tmp.*
+>  /references
+>  /relref_merge
+>  /root_node
+> +/root_offset
+>  /rw_tree1
+>  /rw_oom
+>  /set_name
+> diff --git a/tests/Makefile.tests b/tests/Makefile.tests
+> index dfb2fe52..f6b22fbd 100644
+> --- a/tests/Makefile.tests
+> +++ b/tests/Makefile.tests
+> @@ -1,5 +1,5 @@
+>  LIB_TESTS_L =3D get_mem_rsv \
+> -	root_node find_property subnode_offset path_offset \
+> +	root_node root_offset find_property subnode_offset path_offset \
+>  	get_name getprop get_prop_offset get_phandle \
+>  	get_path supernode_atdepth_offset parent_offset \
+>  	node_offset_by_prop_value node_offset_by_phandle \
+> @@ -44,7 +44,7 @@ TESTS =3D $(LIB_TESTS) $(DL_LIB_TESTS)
+>  TESTS_TREES_L =3D test_tree1.dtb bad_node_char.dtb bad_node_format.dtb \
+>  	bad_prop_char.dtb ovf_size_strings.dtb truncated_property.dtb \
+>  	truncated_string.dtb truncated_memrsv.dtb unterminated_memrsv.dtb \
+> -	two_roots.dtb named_root.dtb bad_proplen.dtb
+> +	two_roots.dtb named_root.dtb root_offset_12.dtb bad_proplen.dtb
+>  TESTS_TREES =3D $(TESTS_TREES_L:%=3D$(TESTS_PREFIX)%)
+> =20
+>  TESTS_TARGETS =3D $(TESTS) $(TESTS_TREES)
+> diff --git a/tests/meson.build b/tests/meson.build
+> index 97fb15a6..3d16ae23 100644
+> --- a/tests/meson.build
+> +++ b/tests/meson.build
+> @@ -17,6 +17,7 @@ treegen_dtb =3D custom_target(
+>      'unterminated_memrsv.dtb',
+>      'two_roots.dtb',
+>      'named_root.dtb',
+> +    'root_offset_12.dtb',
+>      'bad_proplen.dtb',
+>    ]
+>  )
+> @@ -76,6 +77,7 @@ tests =3D [
+>    'references',
+>    'relref_merge',
+>    'root_node',
+> +  'root_offset',
+>    'rw_oom',
+>    'rw_tree1',
+>    'set_name',
+> diff --git a/tests/root_offset.c b/tests/root_offset.c
+> new file mode 100644
+> index 00000000..029f84b6
+> --- /dev/null
+> +++ b/tests/root_offset.c
+> @@ -0,0 +1,45 @@
+> +// SPDX-License-Identifier: LGPL-2.1-or-later
+> +/*
+> + * libfdt - Flat Device Tree manipulation
+> + *	Basic testcase for fdt_root_offset()
+> + *
+> + * Copyright (C) 2026 Bootlin.
+> + *
+> + * Authors:
+> + *   Herve Codina <herve.codina@bootlin.com>
+> + */
+> +
+> +#include <stdlib.h>
+> +#include <stdio.h>
+> +#include <string.h>
+> +#include <stdint.h>
+> +
+> +#include <libfdt.h>
+> +
+> +#include "tests.h"
+> +#include "testdata.h"
+> +
+> +int main(int argc, char *argv[])
+> +{
+> +	int expected_root_offset;
+> +	int root_offset;
+> +	void *fdt;
+> +
+> +	if (argc !=3D 3)
+> +		CONFIG("Usage: %s <expected root offset> <dtb file>", argv[0]);
+> +
+> +	test_init(argc, argv);
+> +	expected_root_offset =3D strtol(argv[1], NULL, 0);
+> +	fdt =3D load_blob(argv[2]);
+> +
+> +	root_offset =3D fdt_root_offset(fdt);
+> +	if (root_offset < 0)
+> +		FAIL("fdt_root_offset() fails (%d - %s)",
+> +		     root_offset, fdt_strerror(root_offset));
+> +
+> +	if (root_offset !=3D expected_root_offset)
+> +		FAIL("fdt_root_offset() returns %d, expected %d",
+> +		     root_offset, expected_root_offset);
+> +
+> +	PASS();
+> +}
+> diff --git a/tests/run_tests.sh b/tests/run_tests.sh
+> index 1d3e79ac..65ea5894 100755
+> --- a/tests/run_tests.sh
+> +++ b/tests/run_tests.sh
+> @@ -435,6 +435,9 @@ check_tests () {
+>  ALL_LAYOUTS=3D"mts mst tms tsm smt stm"
+> =20
+>  libfdt_tests () {
+> +    run_test root_offset 0 test_tree1.dtb
+> +    run_test root_offset 12 root_offset_12.dtb
+> +
+>      tree1_tests test_tree1.dtb
+> =20
+>      run_dtc_test -I dts -O dtb -o addresses.test.dtb "$SRCDIR/addresses.=
+dts"
+> diff --git a/tests/treegen.c b/tests/treegen.c
+> index 3e7a6f24..c9bf5711 100644
+> --- a/tests/treegen.c
+> +++ b/tests/treegen.c
+> @@ -701,6 +701,53 @@ static struct buf make_named_root(void)
+>  	return b;
 >  }
 > =20
-> -int fdt_check_node_offset_(const void *fdt, int offset)
-> +int fdt_root_offset(const void *fdt)
->  {
-> +	int nextoffset =3D 0;
-> +	int offset;
-> +	uint32_t tag;
+> +/* Tree with the root node at the offset 12 */
+> +static struct buf make_root_offset_12(void)
+> +{
+> +	struct buf b =3D buf_init();
+> +	size_t hdr;
+> +	size_t p_int, p_sn_int;
 > +
-> +	do {
-> +		offset =3D nextoffset;
-> +		tag =3D fdt_next_tag(fdt, offset, &nextoffset);
-> +		switch (tag) {
-> +		case FDT_END_NODE:
-> +		case FDT_PROP:
-> +			return -FDT_ERR_BADSTRUCTURE;
+> +	hdr =3D emit_fdt_header(&b);
+> +	emit_align(&b, 8);
 > +
-> +		case FDT_BEGIN_NODE:
-> +			return offset;
+> +	emit_rsvmap_empty(&b, hdr);
+> +	emit_rsvmap_empty(&b, hdr);
+
+Why two calls to emit_rsvmap_empty()?
+
+> +	{
+> +		size_t ss =3D start_block(&b);
 > +
-> +		default:
-> +			break;
-> +		}
-> +	} while (tag !=3D FDT_END);
+> +		emit_u32(&b, FDT_NOP);
+> +		emit_u32(&b, FDT_NOP);
+> +		emit_u32(&b, FDT_NOP);
 > +
-> +	return (nextoffset < 0) ? nextoffset : -FDT_ERR_BADSTRUCTURE;
+> +		emit_begin_node(&b, "");
+> +			p_int =3D emit_prop_u32(&b, 0, 0x1);
+> +
+> +			emit_begin_node(&b, "subnode");
+> +				p_sn_int =3D emit_prop_u32(&b, 0, 0x2);
+> +			emit_end_node(&b);
+> +		emit_end_node(&b);
+> +
+> +		finish_struct_block(&b, hdr, ss);
+> +	}
+> +
+> +	{
+> +		size_t strs =3D start_block(&b);
+> +		size_t s;
+> +
+> +		s =3D emit_string(&b, "prop-int");
+> +		fill_prop_name(&b, strs, p_int, s);
+> +		fill_prop_name(&b, strs, p_sn_int, s);
+> +
+> +		finish_strings_block(&b, hdr, strs);
+> +	}
+> +
+> +	finish_totalsize(&b, hdr);
+> +
+> +	return b;
 > +}
 > +
-> +int fdt_check_node_offset_(const void *fdt, int *offset)
-> +{
-> +	int nextoffset;
-> +
->  	if (!can_assume(VALID_INPUT)
-> -	    && ((offset < 0) || (offset % FDT_TAGSIZE)))
-> +	    && ((*offset < 0) || (*offset % FDT_TAGSIZE)))
->  		return -FDT_ERR_BADOFFSET;
-> =20
-> -	if (fdt_next_tag(fdt, offset, &offset) !=3D FDT_BEGIN_NODE)
-> +	if (*offset =3D=3D 0) {
-> +		*offset =3D fdt_root_offset(fdt);
-> +		if (*offset < 0)
-> +			return *offset;
-> +	}
-> +
-> +	if (fdt_next_tag(fdt, *offset, &nextoffset) !=3D FDT_BEGIN_NODE)
->  		return -FDT_ERR_BADOFFSET;
-> =20
-> -	return offset;
-> +	return nextoffset;
->  }
-> =20
->  int fdt_check_prop_offset_(const void *fdt, int offset)
-> @@ -283,7 +316,7 @@ int fdt_next_node(const void *fdt, int offset, int *d=
-epth)
->  	uint32_t tag;
-> =20
->  	if (offset >=3D 0)
-> -		if ((nextoffset =3D fdt_check_node_offset_(fdt, offset)) < 0)
-> +		if ((nextoffset =3D fdt_check_node_offset_(fdt, &offset)) < 0)
->  			return nextoffset;
-> =20
->  	do {
-> diff --git a/libfdt/fdt_ro.c b/libfdt/fdt_ro.c
-> index 05903e39..1a4b3aec 100644
-> --- a/libfdt/fdt_ro.c
-> +++ b/libfdt/fdt_ro.c
-> @@ -291,7 +291,7 @@ int fdt_path_offset_namelen(const void *fdt, const ch=
-ar *path, int namelen)
->  		while (*p =3D=3D '/') {
->  			p++;
->  			if (p =3D=3D end)
-> -				return offset;
-> +				goto terminate;
->  		}
->  		q =3D memchr(p, '/', end - p);
->  		if (! q)
-> @@ -304,7 +304,13 @@ int fdt_path_offset_namelen(const void *fdt, const c=
-har *path, int namelen)
->  		p =3D q;
->  	}
-> =20
-> -	return offset;
-> +terminate:
-> +	/*
-> +	 * Return a single canonical offset for the root node: if the path
-> +	 * resolved to offset 0 but the blob has FDT_NOP tags before the root,
-> +	 * report the real root offset instead.
-> +	 */
-> +	return offset ? offset : fdt_root_offset(fdt);
-
-It would be more natural to unconditionally initialise offset to
-fdt_root_offset() at the top of the function rather than special
-casing this for path=3D=3D"/".  With this draft it gets handled here for
-path=3D=3D"/" but for other cases fdt_root_offset() is still called, but
-hidden within fdt_subnode_offset_namelen() -> fdt_check_node_offset_().
-Clearer to always do it up front.
-
->  }
-> =20
->  int fdt_path_offset(const void *fdt, const char *path)
-> @@ -314,14 +320,17 @@ int fdt_path_offset(const void *fdt, const char *pa=
-th)
-> =20
->  const char *fdt_get_name(const void *fdt, int nodeoffset, int *len)
+>  static struct buf make_bad_proplen(void)
 >  {
-> -	const struct fdt_node_header *nh =3D fdt_offset_ptr_(fdt, nodeoffset);
-> +	const struct fdt_node_header *nh;
->  	const char *nameptr;
->  	int err;
+>  	struct buf b =3D buf_init();
+> @@ -751,6 +798,7 @@ static struct {
+>  	TREE(unterminated_memrsv),
+>  	TREE(two_roots),
+>  	TREE(named_root),
+> +	TREE(root_offset_12),
+>  	TREE(bad_proplen),
+>  };
 > =20
-> -	if (!can_assume(VALID_DTB) && (((err =3D fdt_ro_probe_(fdt)) < 0)
-> -	    || ((err =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0)))
-> -			goto fail;
-> +	if (!can_assume(VALID_DTB) && (err =3D fdt_ro_probe_(fdt)) < 0)
-> +		goto fail;
-> +
-> +	if ((err =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0)
-> +		goto fail;
-> =20
-> +	nh =3D fdt_offset_ptr_(fdt, nodeoffset);
->  	nameptr =3D nh->name;
-> =20
->  	if (!can_assume(LATEST) && fdt_version(fdt) < 0x10) {
-> @@ -354,7 +363,7 @@ int fdt_first_property_offset(const void *fdt, int no=
-deoffset)
->  {
->  	int offset;
-> =20
-> -	if ((offset =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0)
-> +	if ((offset =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0)
->  		return offset;
-> =20
->  	return nextprop_(fdt, offset);
-> @@ -584,6 +593,7 @@ int fdt_get_path(const void *fdt, int nodeoffset, cha=
-r *buf, int buflen)
->  {
->  	int pdepth =3D 0, p =3D 0;
->  	int offset, depth, namelen, err;
-> +	int root_offset;
->  	const char *name;
-> =20
->  	FDT_RO_PROBE(fdt);
-> @@ -592,10 +602,17 @@ int fdt_get_path(const void *fdt, int nodeoffset, c=
-har *buf, int buflen)
->  		return -FDT_ERR_NOSPACE;
-> =20
->  	if (!can_assume(VALID_INPUT)
-> -	    && ((err =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0))
-> +	    && ((err =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0))
->  		return err;
-> =20
-> -	for (offset =3D 0, depth =3D 0;
-> +	root_offset =3D fdt_root_offset(fdt);
-> +	if (root_offset < 0)
-> +		return root_offset;
-
-I don't think you need to add the temporary and separate check...
-
-> +
-> +	if (!nodeoffset)
-> +		nodeoffset =3D root_offset;
-> +
-> +	for (offset =3D root_offset, depth =3D 0;
-
-=2E.. if you set offset =3D fdt_root_offset() here, then...
-
->  	     (offset >=3D 0) && (depth >=3D 0) && (offset <=3D nodeoffset);
-
-=2E.. the offset >=3D 0 should catch failures from fdt_root_offset() just
-like it does for fdt_next_node().
-
->  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
->  		while (pdepth > depth) {
-> @@ -641,13 +658,21 @@ int fdt_supernode_atdepth_offset(const void *fdt, i=
-nt nodeoffset,
->  {
->  	int offset, depth;
->  	int supernodeoffset =3D -FDT_ERR_INTERNAL;
-> +	int root_offset;
-> =20
->  	FDT_RO_PROBE(fdt);
-> =20
->  	if (supernodedepth < 0)
->  		return -FDT_ERR_NOTFOUND;
-> =20
-> -	for (offset =3D 0, depth =3D 0;
-> +	root_offset =3D fdt_root_offset(fdt);
-> +	if (root_offset < 0)
-> +		return root_offset;
-> +
-> +	if (!nodeoffset)
-> +		nodeoffset =3D root_offset;
-> +
-> +	for (offset =3D root_offset, depth =3D 0;
-
-Same comments as for fdt_get_path()
-
->  	     (offset >=3D 0) && (offset <=3D nodeoffset);
->  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
->  		if (depth =3D=3D supernodedepth)
-> @@ -677,12 +702,15 @@ int fdt_supernode_atdepth_offset(const void *fdt, i=
-nt nodeoffset,
->  int fdt_node_depth(const void *fdt, int nodeoffset)
->  {
->  	int nodedepth;
-> -	int err;
-> +	int offset;
-> +
-> +	offset =3D fdt_supernode_atdepth_offset(fdt, nodeoffset, 0, &nodedepth);
-> +	if (offset < 0)
-> +		return offset;
-> +
-> +	if (!can_assume(LIBFDT_FLAWLESS) && offset !=3D fdt_root_offset(fdt))
-> +		return -FDT_ERR_INTERNAL;
-> =20
-> -	err =3D fdt_supernode_atdepth_offset(fdt, nodeoffset, 0, &nodedepth);
-> -	if (err)
-> -		return (can_assume(LIBFDT_FLAWLESS) || err < 0) ? err :
-> -			-FDT_ERR_INTERNAL;
->  	return nodedepth;
->  }
-> =20
-> @@ -690,13 +718,20 @@ int fdt_parent_offset(const void *fdt, int nodeoffs=
-et)
->  {
->  #if FDT_PARENT_MAX_DEPTH
->  	int supernode[FDT_PARENT_MAX_DEPTH];
-> -	int offset, depth;
-> +	int root_offset, offset, depth;
->  #endif
->  	int nodedepth;
-> =20
->  #if FDT_PARENT_MAX_DEPTH
->  	FDT_RO_PROBE(fdt);
-> =20
-> +	root_offset =3D fdt_root_offset(fdt);
-> +	if (root_offset < 0)
-> +		return root_offset;
-> +
-> +	if (!nodeoffset)
-> +		nodeoffset =3D root_offset;
-> +
->  	/*
->  	 * Walk the tree once, remembering the most recent node seen at each
->  	 * depth. On reaching the target node, its parent is the last node
-> @@ -708,7 +743,7 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
->  	 * happens when nodeoffset does not name a node. Fall back in that
->  	 * case, so that the checks below reject it
->  	 */
-> -	for (offset =3D 0, depth =3D 0;
-> +	for (offset =3D root_offset, depth =3D 0;
-
-Same comments as for fdt_get_path().
-
->  	     offset >=3D 0 && offset <=3D nodeoffset;
->  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
->  		if (depth < 0)
-> diff --git a/libfdt/fdt_rw.c b/libfdt/fdt_rw.c
-> index 1f2c56f4..ee1e94e6 100644
-> --- a/libfdt/fdt_rw.c
-> +++ b/libfdt/fdt_rw.c
-> @@ -226,7 +226,7 @@ static int fdt_add_property_(void *fdt, int nodeoffse=
-t, const char *name,
->  	int err;
->  	int allocated;
-> =20
-> -	if ((nextoffset =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0)
-> +	if ((nextoffset =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0)
->  		return nextoffset;
-> =20
->  	namestroff =3D fdt_find_add_string_(fdt, name, namelen, &allocated);
-> @@ -390,6 +390,12 @@ int fdt_add_subnode_namelen(void *fdt, int parentoff=
-set,
-> =20
->  	FDT_RW_PROBE(fdt);
-> =20
-> +	if (!parentoffset) {
-> +		parentoffset =3D fdt_root_offset(fdt);
-> +		if (parentoffset < 0)
-> +			return parentoffset;
-> +	}
-> +
-
-Won't fdt_subnode_offset_namelen() already do the equivalent of this?
-
->  	offset =3D fdt_subnode_offset_namelen(fdt, parentoffset, name, namelen);
->  	if (offset >=3D 0)
->  		return -FDT_ERR_EXISTS;
-> diff --git a/libfdt/libfdt.h b/libfdt/libfdt.h
-> index c69a18ed..7a1915a5 100644
-> --- a/libfdt/libfdt.h
-> +++ b/libfdt/libfdt.h
-> @@ -503,6 +503,19 @@ int fdt_num_mem_rsv(const void *fdt);
->   */
->  int fdt_get_mem_rsv(const void *fdt, int n, uint64_t *address, uint64_t =
-*size);
-> =20
-> +/**
-> + * fdt_root_offset - Get the offset of the root node
-> + * @fdt: pointer to the device tree blob
-> + *
-> + * The root node can be located after the offset 0. Indeed FDT_NOP tags =
-can be
-> + * present at offset 0. fdt_root_offset() takes care of those possible F=
-DT_NOP
-> + * tags.
-> + *
-> + * returns: offset of the root node or negative libfdt error value other=
-wise
-> + */
-> +int fdt_root_offset(const void *fdt);
-> +
-> +
->  /**
->   * fdt_subnode_offset_namelen - find a subnode based on substring
->   * @fdt: pointer to the device tree blob
-> @@ -1025,7 +1038,7 @@ int fdt_get_path(const void *fdt, int nodeoffset, c=
-har *buf, int buflen);
->   * at a specific depth from the root (where the root itself has depth
->   * 0, its immediate subnodes depth 1 and so forth).  So
->   *	fdt_supernode_atdepth_offset(fdt, nodeoffset, 0, NULL);
-> - * will always return 0, the offset of the root node.  If the node at
-> + * will always return the offset of the root node.  If the node at
->   * nodeoffset has depth D, then:
->   *	fdt_supernode_atdepth_offset(fdt, nodeoffset, D, NULL);
->   * will return nodeoffset itself.
-> diff --git a/libfdt/libfdt_internal.h b/libfdt/libfdt_internal.h
-> index eefea2a3..8df9ffba 100644
-> --- a/libfdt/libfdt_internal.h
-> +++ b/libfdt/libfdt_internal.h
-> @@ -20,7 +20,7 @@ int32_t fdt_ro_probe_(const void *fdt);
->  		}							\
->  	}
-> =20
-> -int fdt_check_node_offset_(const void *fdt, int offset);
-> +int fdt_check_node_offset_(const void *fdt, int *offset);
->  int fdt_check_prop_offset_(const void *fdt, int offset);
-> =20
->  const char *fdt_find_string_len_(const char *strtab, int tabsize, const =
-char *s,
-> diff --git a/libfdt/version.lds b/libfdt/version.lds
-> index cbfef546..d0b71669 100644
-> --- a/libfdt/version.lds
-> +++ b/libfdt/version.lds
-> @@ -7,6 +7,7 @@ LIBFDT_1.2 {
->  		fdt_string;
->  		fdt_num_mem_rsv;
->  		fdt_get_mem_rsv;
-> +		fdt_root_offset;
->  		fdt_subnode_offset_namelen;
->  		fdt_subnode_offset;
->  		fdt_path_offset_namelen;
 > --=20
 > 2.56.1
 >=20
@@ -498,24 +300,24 @@ david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
 				| around.
 http://www.ozlabs.org/~dgibson
 
---aSMSmz9VCbgZ6A8o
+--T3zE+98w8eLxAp7Z
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg1Y8ACgkQzQJF27ox
-2GdMSA//X5A+rqAeB09Xdbk2DokBWhZOpJpf+hPN+bHalYV9uX1NwUWDO0gKeF9h
-cpV11Do5c5546O3/THbP8FIOKH/Y0Whp+ok1gJoINWX9Q66WQHUhpV++I++QWI7p
-B406qvENFbSMUlkUPzgRipdv8kTZnwMNXK0c1sigVvWJazlDNfgv2rjo+MJlOnG5
-9mW++tUWqc4tilOSDJsswsvAN7gH7RZVYhfpSGEShFjwHkvr30JbZrsLw0sH6K29
-v5gIqPK+WWUPHX4MumJfCSFi4E7ijTW4b4BsWT+e8YBRE9M1ur9EF8SMubRZG5Or
-xmw/SiJG6f8V8APoD3vy3fmqclmL/DrxctrVbEOpYEf+zp5ubBRQOPhRHCp8Q7Xl
-Gn9IZQLoRWLtoWHstMdMDaZYQmUFQXgMvdFwdnRY7/SMu1epHWn/RjJpj1mUyIaN
-CoyNJjfSg/aIlvQ8TWuA9aCQsUwDjhPj5uCjIp8AyzzPAh/UWoxaZwQUcDL2mL/I
-oWfhGvIOTLS6zgeW81WfO4uy/zrzkeZ9yGTeayn80xRj+JHMd5WKKX1hgL0caaii
-fJnsZkT9uZMvVjvDBdF5+dEi4obnAnuTZXc9bmAyt5jz49QWvlvLCo5zoU8g7qVE
-EVofvppow4BAOdo59AjajtS7GLGzKkL6unjGS+3ktV4xV5qAqXk=
-=fLac
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg1ooACgkQzQJF27ox
+2Gfc0RAAivW7UF74utx7V0VnGdm1cVKfvABRlhv2WaB+qPuXdJfPoawFEWmVdl2D
+0HY2bz0zcBXOvu2ujLl7xzYNSz+/DertN7cx1wjjf+seK1cJakfp3tcf/qlmpDtx
+PI/c+3n/oS68PHCAPrw/GsJ4r+CkFc57uwD5OEco68gs6lg91sxG2ekpzWEiW3f9
+7l8PT2cKrPl94YDGwuXsE6F2cwKCxvr6cC8ViqHzKpIcjiP4en7pM3QLQTLvw0Ry
+s5lDJ4FE1M0ddm73t/+ralsPYtas1E/80rajCJUqYD2+gLYtffGmsCaSrDFN0rFg
+aIoGWTbMxjCyiNHk8vHwpSnN/DlL4xwihHhKY9J7+kZezYYCcv7+HdnDlHVBmky5
+VuNKczl3T9L+EpLiG2wpVMpJWWwO1h8gr1CKRB2D7XRpzWbxs9Rg0yltvy62NVDX
+C51xLywt4fRjdED2kVmvie4l8iTlnhKZ37yi88JxsjY++Vst9zIhOeMmotqS1Hsh
+HLNk38oMXupy2RbLkFnFTwMd1UlKDHhM3UzeJ6ZMmugdYrrJQn31IjpnjsRaPH2h
+dA1AgraUu/XcTeLunIzI+F6Tk8yPj7GOr7UDwghgDw39pDt3UQ+eu90Ej4Lr4Ydw
+9vfDCZze+gcagrh6lNGcwdci3NRo6XvxJUBUsSj8umprxr5KQKA=
+=Vqjv
 -----END PGP SIGNATURE-----
 
---aSMSmz9VCbgZ6A8o--
+--T3zE+98w8eLxAp7Z--

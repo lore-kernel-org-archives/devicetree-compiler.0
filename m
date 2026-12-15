@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314210;
-	b=wX8g8X0QdlxMe1MSqGuFuzhNpXXf4f7lvFDUZyOh3DKzs/tEHhzHbiQ0UzLdZoTn4b/O
-	 zy5WldFGZA84EwWC0u0ugwuscbK4gUCOpCq0wt9VrmpBwRXATlzeaheNF0XOslGtEt1f+
-	 90fhq/BOD9GDb0UPSnHgVNli3g9S0rm90oaVSWRMF/26GIYaTS0ZMnYxbmTiRC9yogSh3
-	 La2h1LQ00K8PaOlx4h+KIu/A5dZSvkUFA5YfnohEZ0NRkOMtHJ8v7jeZmFcJ+SScqRgKs
-	 rxRGiBrb37rVw7mwOhf3xxPv/dCPwfZOdSTLIuZR9cc47jVBiJz2/0SvFRbYXFR6xSA==
+	t=1797314360;
+	b=E+Mkh4aJkTkMp2C15P3adxhK4agT4ix8JybFhAdstRNS7NREX1J94FZsO2b5woP0+2wH
+	 wGxehXp5rHztq9rvfqlNMUEh8dyF6XvXa5HMX8Vy8pSZGqkY++H+r+d8DQjqWeR9GtKCY
+	 EHpTGRT+Fe8mYE5X7LVQ0ldRz/ZiOCfPwN3ZwDSH8qlK32F2uNFbBobgTPBf7vEB7MqET
+	 3s4Kbu9+WIbovKGEwMtKABhv3AXNlovkVqQ32kkJ62zCMRnrRjFtSN9Ru60aH105Hm7pB
+	 NT2vPg0dqJ2MbVfbXkjNpTNOnG1zh2XS6EkLMGIWkfw9baqljHHkHUf5FlX1LhmrmEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314360;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=1GGJy8lPxeK8heOLN/MUxqCGcTdC7KOLklETcsqMspE=;
-	b=3GbC3Ayfch1zaVDqs/51nXT0aA5mBCRKU5NLB0W+olocCFw6N4n405DHC9xu+Ur4xEKS
-	 jghY8YK0TeHBipQbNzUB+7sBEvyN5AO1BOGKw8Nhj36EbcHQHWZNLbUyIIxTQ5D0QpH2F
-	 oS3Ju1jNK/GP+UJ47FzU2C9l7bS9hY9NJKojFUkTxotYgrITSa6Mpid1dHAcn/e6UKB1k
-	 0zcuHWTSgOTeA+0V1TJAs6s7BLWPJrIQc0+rPoevxjX4YkWqfBC+a8o+wNfU6GCT8H3UK
-	 GE0kcQ/Wvca72Ui9Crl2aXYM/WGiBf3rT5AK5UQRIyHwoEgZ3/8M7ICeLUqt5e42RCg==
+	bh=/cCM1eyyutxjI6N95HBWJRbja821YMCLn3IoMu61Pts=;
+	b=iTG4u0RbPzsE+OadSpT7met8zyTdHqYpgABPAa2dgSmmoAk4B/+AH5cyRkGcJTwm9Soa
+	 s+J4Cd80GAGBn/4f1v4S1ZekRfU0YDfR6k3PZwkN5GUv6qIztIH32MfQEG1/b6D3DiSte
+	 a17uTmmsj77avqlhjQnQwkJl5JzCgZ+56eiIYSn6x72Kr+2UR+llvcAnLdrvo1BJx4kS/
+	 LK7jw25Y6fIqGXgyGOQVAr/WtnTf3d9FIU9SMvinkkwBlUMC4lCf87gRPqJHZmEdH5WLL
+	 fh1IcQmCB9XGDm3mSUAzPHJiLOTY4puI6YhfuaVLNEgdd+zzSPD5w9ny6z+dqcQixYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gibson.dropbear.id.au;
 	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
-	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=cIjTJTzq;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=by6Mz5UE;
 	arc=none smtp.remote-ip=150.107.74.76
 Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E33F606A31D;
-	Tue, 15 Dec 2026 05:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E33F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD1D606A31D;
+	Tue, 15 Dec 2026 05:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD1D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=cIjTJTzq
+	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=by6Mz5UE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=gibson.dropbear.id.au; s=202612; t=1797314207;
-	bh=1GGJy8lPxeK8heOLN/MUxqCGcTdC7KOLklETcsqMspE=;
+	d=gibson.dropbear.id.au; s=202612; t=1797314358;
+	bh=/cCM1eyyutxjI6N95HBWJRbja821YMCLn3IoMu61Pts=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=cIjTJTzqTcDtgQm3vdT4W8Z+VlKIM7r4RMACdnC7JthBvyWDPgdFnGmCTeiEY74jI
-	 lEEfAr7fa4Q2dhsMHQEUgdW3ebkYSTH17QPPnQBmWfR4nSK69a8GbH1mJXaKxW1YZH
-	 wByTjKIbkd5Kr5i/2t57XyGshtzzDpkjL7eA4FyCm6FJ6loVJHI0OCv2162PaPtp00
-	 ceOdw4i2C6jC4v4hxID43FNEpo83dsmqML2F4cbXs6o5LRtRxFJuKPelvN3LaSvRt7
-	 ER81sxY16vO86B+c7UKvICdCt/E7eK/KNs5Qkna+p98sLFuzuBQntWjeLhUK7KbXsk
-	 ROA4UL4Sl82kw==
+	b=by6Mz5UExLDeSt+q+gzrm0hukjGXjbErEFsnm0VlWMGCnsQlflE8c7M/OXKUFE/8O
+	 /NcCyg3mQn15n6aRAn4zmYbpxozdzjWmjYlnO78Wk05Rz20syV1M5u6WQjstlopz3m
+	 K9tkHsQsevMxtteCmL3BbhTaorsbU/NWynhCKuTrLVjQxWXQL+sTzFLN96rzP34FSV
+	 eO39Cx3MKgaE0R6th9mn0CaSan2XImryK6KeyOiqqX4lGYSrTgTdL6WclACaIoVVqj
+	 qaTvWddyu9Lgp2zy4hQbrmPTtpxpECqNTMxwZM7EIAfE8O/cZTZixZtHgQzeoeVlPZ
+	 vxoVEjBSeLpFg==
 Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
-	id 4jpRBl5NbXz4wJG; Tue, 15 Dec 2026 16:56:47 +1100 (AEDT)
-Date: Tue, 15 Dec 2026 16:56:39 +1100
+	id 4jpRFf0lfJz4wJG; Tue, 15 Dec 2026 16:59:18 +1100 (AEDT)
+Date: Tue, 15 Dec 2026 16:59:12 +1100
 From: David Gibson <david@gibson.dropbear.id.au>
 To: Herve Codina <herve.codina@bootlin.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
@@ -61,10 +61,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Ian Ray <ian.ray@gehealthcare.com>,
 	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 02/22] tests: Add a test for fdt_root_offset()
-Message-ID: <ayDWirKCgxXvlJNW@gractus.seuss>
+Subject: Re: [PATCH v4 03/22] tests: Don't assume the root node is available
+ at offset 0
+Message-ID: <ayDXJCJk8LzBdwLL@gractus.seuss>
 References: <20261126112239.636284-1-herve.codina@bootlin.com>
- <20261126112239.636284-3-herve.codina@bootlin.com>
+ <20261126112239.636284-4-herve.codina@bootlin.com>
 X-Mailing-List: devicetree-compiler@vger.kernel.org
 List-Id: <devicetree-compiler.vger.kernel.org>
 List-Post: <mailto:devicetree-compiler@vger.kernel.org>
@@ -75,220 +76,187 @@ List-Owner: <mailto:devicetree-compiler+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="T3zE+98w8eLxAp7Z"
+	protocol="application/pgp-signature"; boundary="blODXwCE9zYKAHZd"
 Content-Disposition: inline
-In-Reply-To: <20261126112239.636284-3-herve.codina@bootlin.com>
+In-Reply-To: <20261126112239.636284-4-herve.codina@bootlin.com>
 
---T3zE+98w8eLxAp7Z
+--blODXwCE9zYKAHZd
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 12:22:19PM +0100, Herve Codina wrote:
-> The fdt_root_offset() function has been recently introduced.
+On Thu, Nov 26, 2026 at 12:22:20PM +0100, Herve Codina wrote:
+> Several tests use offset 0 as the offset of the root node. Either to
+> check the offset returned by tested functions or to directly manipulate
+> the root node retrieved using fdt_offset_ptr(fdt, 0, ...).
 >=20
-> Add a specific test for this function.
-
-One nit noted below.  This can be folded into the first patch.
-
+> The root node is not always at offset 0. Indeed, an FDT_NOP tag can be
+> present at offset 0. fdt_root_offset() returns the offset of the root
+> node taking care of possible FDT_NOP tags.
+>=20
+> Use fdt_root_offset() to get the offset of the root node and use this
+> value whenever the offset of the root node is expected.
 >=20
 > Signed-off-by: Herve Codina <herve.codina@bootlin.com>
+
+Reviewed-by: David Gibson <david@gibson.dropbear.id.au>
+
 > ---
->  tests/.gitignore     |  1 +
->  tests/Makefile.tests |  4 ++--
->  tests/meson.build    |  2 ++
->  tests/root_offset.c  | 45 +++++++++++++++++++++++++++++++++++++++++
->  tests/run_tests.sh   |  3 +++
->  tests/treegen.c      | 48 ++++++++++++++++++++++++++++++++++++++++++++
->  6 files changed, 101 insertions(+), 2 deletions(-)
->  create mode 100644 tests/root_offset.c
+>  tests/node_offset_by_compatible.c |  4 +++-
+>  tests/node_offset_by_prop_value.c | 11 +++++++----
+>  tests/path_offset.c               | 13 +++++++++----
+>  tests/root_node.c                 |  9 +++++----
+>  4 files changed, 24 insertions(+), 13 deletions(-)
 >=20
-> diff --git a/tests/.gitignore b/tests/.gitignore
-> index 69693129..914699be 100644
-> --- a/tests/.gitignore
-> +++ b/tests/.gitignore
-> @@ -56,6 +56,7 @@ tmp.*
->  /references
->  /relref_merge
->  /root_node
-> +/root_offset
->  /rw_tree1
->  /rw_oom
->  /set_name
-> diff --git a/tests/Makefile.tests b/tests/Makefile.tests
-> index dfb2fe52..f6b22fbd 100644
-> --- a/tests/Makefile.tests
-> +++ b/tests/Makefile.tests
-> @@ -1,5 +1,5 @@
->  LIB_TESTS_L =3D get_mem_rsv \
-> -	root_node find_property subnode_offset path_offset \
-> +	root_node root_offset find_property subnode_offset path_offset \
->  	get_name getprop get_prop_offset get_phandle \
->  	get_path supernode_atdepth_offset parent_offset \
->  	node_offset_by_prop_value node_offset_by_phandle \
-> @@ -44,7 +44,7 @@ TESTS =3D $(LIB_TESTS) $(DL_LIB_TESTS)
->  TESTS_TREES_L =3D test_tree1.dtb bad_node_char.dtb bad_node_format.dtb \
->  	bad_prop_char.dtb ovf_size_strings.dtb truncated_property.dtb \
->  	truncated_string.dtb truncated_memrsv.dtb unterminated_memrsv.dtb \
-> -	two_roots.dtb named_root.dtb bad_proplen.dtb
-> +	two_roots.dtb named_root.dtb root_offset_12.dtb bad_proplen.dtb
->  TESTS_TREES =3D $(TESTS_TREES_L:%=3D$(TESTS_PREFIX)%)
-> =20
->  TESTS_TARGETS =3D $(TESTS) $(TESTS_TREES)
-> diff --git a/tests/meson.build b/tests/meson.build
-> index 97fb15a6..3d16ae23 100644
-> --- a/tests/meson.build
-> +++ b/tests/meson.build
-> @@ -17,6 +17,7 @@ treegen_dtb =3D custom_target(
->      'unterminated_memrsv.dtb',
->      'two_roots.dtb',
->      'named_root.dtb',
-> +    'root_offset_12.dtb',
->      'bad_proplen.dtb',
->    ]
->  )
-> @@ -76,6 +77,7 @@ tests =3D [
->    'references',
->    'relref_merge',
->    'root_node',
-> +  'root_offset',
->    'rw_oom',
->    'rw_tree1',
->    'set_name',
-> diff --git a/tests/root_offset.c b/tests/root_offset.c
-> new file mode 100644
-> index 00000000..029f84b6
-> --- /dev/null
-> +++ b/tests/root_offset.c
-> @@ -0,0 +1,45 @@
-> +// SPDX-License-Identifier: LGPL-2.1-or-later
-> +/*
-> + * libfdt - Flat Device Tree manipulation
-> + *	Basic testcase for fdt_root_offset()
-> + *
-> + * Copyright (C) 2026 Bootlin.
-> + *
-> + * Authors:
-> + *   Herve Codina <herve.codina@bootlin.com>
-> + */
-> +
-> +#include <stdlib.h>
-> +#include <stdio.h>
-> +#include <string.h>
-> +#include <stdint.h>
-> +
-> +#include <libfdt.h>
-> +
-> +#include "tests.h"
-> +#include "testdata.h"
-> +
-> +int main(int argc, char *argv[])
-> +{
-> +	int expected_root_offset;
+> diff --git a/tests/node_offset_by_compatible.c b/tests/node_offset_by_com=
+patible.c
+> index a9e67835..1278a562 100644
+> --- a/tests/node_offset_by_compatible.c
+> +++ b/tests/node_offset_by_compatible.c
+> @@ -39,12 +39,14 @@ static void check_search(void *fdt, const char *compa=
+t, ...)
+>  int main(int argc, char *argv[])
+>  {
+>  	void *fdt;
 > +	int root_offset;
-> +	void *fdt;
-> +
-> +	if (argc !=3D 3)
-> +		CONFIG("Usage: %s <expected root offset> <dtb file>", argv[0]);
-> +
-> +	test_init(argc, argv);
-> +	expected_root_offset =3D strtol(argv[1], NULL, 0);
-> +	fdt =3D load_blob(argv[2]);
-> +
+>  	int subnode1_offset, subnode2_offset;
+>  	int subsubnode1_offset, subsubnode2_offset;
+> =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> +	root_offset =3D fdt_root_offset(fdt);
+>  	subnode1_offset =3D fdt_path_offset(fdt, "/subnode@1");
+>  	subnode2_offset =3D fdt_path_offset(fdt, "/subnode@2");
+>  	subsubnode1_offset =3D fdt_path_offset(fdt, "/subnode@1/subsubnode");
+> @@ -54,7 +56,7 @@ int main(int argc, char *argv[])
+>  	    || (subsubnode1_offset < 0) || (subsubnode2_offset < 0))
+>  		FAIL("Can't find required nodes");
+> =20
+> -	check_search(fdt, "test_tree1", 0, -FDT_ERR_NOTFOUND);
+> +	check_search(fdt, "test_tree1", root_offset, -FDT_ERR_NOTFOUND);
+>  	check_search(fdt, "subnode1", subnode1_offset, -FDT_ERR_NOTFOUND);
+>  	check_search(fdt, "subsubnode1", subsubnode1_offset, -FDT_ERR_NOTFOUND);
+>  	check_search(fdt, "subsubnode2", subsubnode2_offset, -FDT_ERR_NOTFOUND);
+> diff --git a/tests/node_offset_by_prop_value.c b/tests/node_offset_by_pro=
+p_value.c
+> index 48ab1d93..329409b9 100644
+> --- a/tests/node_offset_by_prop_value.c
+> +++ b/tests/node_offset_by_prop_value.c
+> @@ -64,12 +64,14 @@ static void check_search_str(void *fdt, const char *p=
+ropname,
+>  int main(int argc, char *argv[])
+>  {
+>  	void *fdt;
+> +	int root_offset;
+>  	int subnode1_offset, subnode2_offset;
+>  	int subsubnode1_offset, subsubnode2_offset;
+> =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> +	root_offset =3D fdt_root_offset(fdt);
+>  	subnode1_offset =3D fdt_path_offset(fdt, "/subnode@1");
+>  	subnode2_offset =3D fdt_path_offset(fdt, "/subnode@2");
+>  	subsubnode1_offset =3D fdt_path_offset(fdt, "/subnode@1/subsubnode");
+> @@ -79,19 +81,20 @@ int main(int argc, char *argv[])
+>  	    || (subsubnode1_offset < 0) || (subsubnode2_offset < 0))
+>  		FAIL("Can't find required nodes");
+> =20
+> -	check_search_cell(fdt, "prop-int", TEST_VALUE_1, 0, subnode1_offset,
+> -			  subsubnode1_offset, -FDT_ERR_NOTFOUND);
+> +	check_search_cell(fdt, "prop-int", TEST_VALUE_1, root_offset,
+> +			  subnode1_offset, subsubnode1_offset, -FDT_ERR_NOTFOUND);
+> =20
+>  	check_search_cell(fdt, "prop-int", TEST_VALUE_2, subnode2_offset,
+>  			  subsubnode2_offset, -FDT_ERR_NOTFOUND);
+> =20
+> -	check_search_str(fdt, "prop-str", TEST_STRING_1, 0, -FDT_ERR_NOTFOUND);
+> +	check_search_str(fdt, "prop-str", TEST_STRING_1, root_offset,
+> +			  -FDT_ERR_NOTFOUND);
+> =20
+>  	check_search_str(fdt, "prop-str", "no such string", -FDT_ERR_NOTFOUND);
+> =20
+>  	check_search_cell(fdt, "prop-int", TEST_VALUE_1+1, -FDT_ERR_NOTFOUND);
+> =20
+> -	check_search(fdt, "no-such-prop", NULL, 0, -FDT_ERR_NOTFOUND);
+> +	check_search(fdt, "no-such-prop", NULL, root_offset, -FDT_ERR_NOTFOUND);
+> =20
+>  	PASS();
+>  }
+> diff --git a/tests/path_offset.c b/tests/path_offset.c
+> index ad8db833..62574842 100644
+> --- a/tests/path_offset.c
+> +++ b/tests/path_offset.c
+> @@ -84,11 +84,16 @@ int main(int argc, char *argv[])
+>  	void *fdt;
+>  	int subnode1_offset, subnode2_offset;
+>  	int subsubnode1_offset, subsubnode2_offset, subsubnode2_offset2;
+> +	int root_offset;
+> =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> -	check_path_offset(fdt, "/", 0);
 > +	root_offset =3D fdt_root_offset(fdt);
 > +	if (root_offset < 0)
-> +		FAIL("fdt_root_offset() fails (%d - %s)",
-> +		     root_offset, fdt_strerror(root_offset));
+> +		FAIL("fdt_root_offset() failed: %s", fdt_strerror(root_offset));
 > +
-> +	if (root_offset !=3D expected_root_offset)
-> +		FAIL("fdt_root_offset() returns %d, expected %d",
-> +		     root_offset, expected_root_offset);
-> +
-> +	PASS();
-> +}
-> diff --git a/tests/run_tests.sh b/tests/run_tests.sh
-> index 1d3e79ac..65ea5894 100755
-> --- a/tests/run_tests.sh
-> +++ b/tests/run_tests.sh
-> @@ -435,6 +435,9 @@ check_tests () {
->  ALL_LAYOUTS=3D"mts mst tms tsm smt stm"
+> +	check_path_offset(fdt, "/", root_offset);
 > =20
->  libfdt_tests () {
-> +    run_test root_offset 0 test_tree1.dtb
-> +    run_test root_offset 12 root_offset_12.dtb
-> +
->      tree1_tests test_tree1.dtb
+>  	subnode1_offset =3D check_subnode(fdt, 0, "subnode@1");
+>  	subnode2_offset =3D check_subnode(fdt, 0, "subnode@2");
+> @@ -106,8 +111,8 @@ int main(int argc, char *argv[])
 > =20
->      run_dtc_test -I dts -O dtb -o addresses.test.dtb "$SRCDIR/addresses.=
-dts"
-> diff --git a/tests/treegen.c b/tests/treegen.c
-> index 3e7a6f24..c9bf5711 100644
-> --- a/tests/treegen.c
-> +++ b/tests/treegen.c
-> @@ -701,6 +701,53 @@ static struct buf make_named_root(void)
->  	return b;
->  }
-> =20
-> +/* Tree with the root node at the offset 12 */
-> +static struct buf make_root_offset_12(void)
-> +{
-> +	struct buf b =3D buf_init();
-> +	size_t hdr;
-> +	size_t p_int, p_sn_int;
-> +
-> +	hdr =3D emit_fdt_header(&b);
-> +	emit_align(&b, 8);
-> +
-> +	emit_rsvmap_empty(&b, hdr);
-> +	emit_rsvmap_empty(&b, hdr);
-
-Why two calls to emit_rsvmap_empty()?
-
-> +	{
-> +		size_t ss =3D start_block(&b);
-> +
-> +		emit_u32(&b, FDT_NOP);
-> +		emit_u32(&b, FDT_NOP);
-> +		emit_u32(&b, FDT_NOP);
-> +
-> +		emit_begin_node(&b, "");
-> +			p_int =3D emit_prop_u32(&b, 0, 0x1);
-> +
-> +			emit_begin_node(&b, "subnode");
-> +				p_sn_int =3D emit_prop_u32(&b, 0, 0x2);
-> +			emit_end_node(&b);
-> +		emit_end_node(&b);
-> +
-> +		finish_struct_block(&b, hdr, ss);
-> +	}
-> +
-> +	{
-> +		size_t strs =3D start_block(&b);
-> +		size_t s;
-> +
-> +		s =3D emit_string(&b, "prop-int");
-> +		fill_prop_name(&b, strs, p_int, s);
-> +		fill_prop_name(&b, strs, p_sn_int, s);
-> +
-> +		finish_strings_block(&b, hdr, strs);
-> +	}
-> +
-> +	finish_totalsize(&b, hdr);
-> +
-> +	return b;
-> +}
-> +
->  static struct buf make_bad_proplen(void)
+>  	/* Test paths with extraneous separators */
+>  	check_path_offset(fdt, "", -FDT_ERR_BADPATH);
+> -	check_path_offset(fdt, "//", 0);
+> -	check_path_offset(fdt, "///", 0);
+> +	check_path_offset(fdt, "//", root_offset);
+> +	check_path_offset(fdt, "///", root_offset);
+>  	check_path_offset(fdt, "//subnode@1", subnode1_offset);
+>  	check_path_offset(fdt, "/subnode@1/", subnode1_offset);
+>  	check_path_offset(fdt, "//subnode@1///", subnode1_offset);
+> @@ -116,7 +121,7 @@ int main(int argc, char *argv[])
+>  	/* Test fdt_path_offset_namelen() */
+>  	check_path_offset_namelen(fdt, "/subnode@1", -1, -FDT_ERR_BADPATH);
+>  	check_path_offset_namelen(fdt, "/subnode@1", 0, -FDT_ERR_BADPATH);
+> -	check_path_offset_namelen(fdt, "/subnode@1", 1, 0);
+> +	check_path_offset_namelen(fdt, "/subnode@1", 1, root_offset);
+>  	check_path_offset_namelen(fdt, "/subnode@1/subsubnode", 10, subnode1_of=
+fset);
+>  	check_path_offset_namelen(fdt, "/subnode@1/subsubnode", 11, subnode1_of=
+fset);
+>  	check_path_offset_namelen(fdt, "/subnode@2TRAILINGGARBAGE", 10, subnode=
+2_offset);
+> diff --git a/tests/root_node.c b/tests/root_node.c
+> index 37e6f059..7c2033af 100644
+> --- a/tests/root_node.c
+> +++ b/tests/root_node.c
+> @@ -19,18 +19,19 @@ int main(int argc, char *argv[])
 >  {
->  	struct buf b =3D buf_init();
-> @@ -751,6 +798,7 @@ static struct {
->  	TREE(unterminated_memrsv),
->  	TREE(two_roots),
->  	TREE(named_root),
-> +	TREE(root_offset_12),
->  	TREE(bad_proplen),
->  };
+>  	void *fdt;
+>  	const struct fdt_node_header *nh;
+> +	int root_offset;
 > =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> -	nh =3D fdt_offset_ptr(fdt, 0, sizeof(*nh));
+> +	root_offset =3D fdt_root_offset(fdt);
+> +	if (root_offset < 0)
+> +		FAIL("fdt_root_offset() returns %d", root_offset);
+> =20
+> +	nh =3D fdt_offset_ptr(fdt, root_offset, sizeof(*nh));
+>  	if (! nh)
+>  		FAIL("NULL retrieving root node");
+> =20
+> -	if (fdt32_to_cpu(nh->tag) !=3D FDT_BEGIN_NODE)
+> -		FAIL("Wrong tag on root node");
+> -
+>  	if (strlen(nh->name) !=3D 0)
+>  		FAIL("Wrong name for root node, \"%s\" instead of empty",
+>  		     nh->name);
 > --=20
 > 2.56.1
 >=20
@@ -300,24 +268,24 @@ david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
 				| around.
 http://www.ozlabs.org/~dgibson
 
---T3zE+98w8eLxAp7Z
+--blODXwCE9zYKAHZd
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg1ooACgkQzQJF27ox
-2Gfc0RAAivW7UF74utx7V0VnGdm1cVKfvABRlhv2WaB+qPuXdJfPoawFEWmVdl2D
-0HY2bz0zcBXOvu2ujLl7xzYNSz+/DertN7cx1wjjf+seK1cJakfp3tcf/qlmpDtx
-PI/c+3n/oS68PHCAPrw/GsJ4r+CkFc57uwD5OEco68gs6lg91sxG2ekpzWEiW3f9
-7l8PT2cKrPl94YDGwuXsE6F2cwKCxvr6cC8ViqHzKpIcjiP4en7pM3QLQTLvw0Ry
-s5lDJ4FE1M0ddm73t/+ralsPYtas1E/80rajCJUqYD2+gLYtffGmsCaSrDFN0rFg
-aIoGWTbMxjCyiNHk8vHwpSnN/DlL4xwihHhKY9J7+kZezYYCcv7+HdnDlHVBmky5
-VuNKczl3T9L+EpLiG2wpVMpJWWwO1h8gr1CKRB2D7XRpzWbxs9Rg0yltvy62NVDX
-C51xLywt4fRjdED2kVmvie4l8iTlnhKZ37yi88JxsjY++Vst9zIhOeMmotqS1Hsh
-HLNk38oMXupy2RbLkFnFTwMd1UlKDHhM3UzeJ6ZMmugdYrrJQn31IjpnjsRaPH2h
-dA1AgraUu/XcTeLunIzI+F6Tk8yPj7GOr7UDwghgDw39pDt3UQ+eu90Ej4Lr4Ydw
-9vfDCZze+gcagrh6lNGcwdci3NRo6XvxJUBUsSj8umprxr5KQKA=
-=Vqjv
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg1yQACgkQzQJF27ox
+2GcRgA/+JWqeT+0Mzwk+g6UrQErgAlpwqSqr851DigY4Ct/pMTXMy4DNgRnLPXgA
+kL3A3Zzx+8qWXsAwo6p04rnWnVgPQU/LFT49fDAvbtRNFZapT/AmM2+GJVZmRUXY
+WCBg/+/rdijHJGiVcUvXsLaHIImFaYXRNbi+j3sn/JoeqDJdSGT3ajOxXkOyVBt1
+pfx9/C5TVtFxcrGBcI0+EQ7MN6oroxR8+11POb2YgGy9Lv/yx5Xz7mUpIO60ibA7
+79ukRK0mKAGCwuoBCwXINgsmO2lntKoYhPJJGfAmd9srwr5gLZWFnjc1HdV6Am8C
+rRWANdUcjBn7+cfhfHyx4YySgcEYuN7eRzbaGPSOz7CJcnvMvLArlK7/uPVe2lRL
+9XTrD6WnKFn0Cuu0jdeEiYmONi6cT2ruePdYzP2fThsPp3ZR4lnqRdwr8FL7K+ab
+3ZRyVwUJkFPuPrd7tDlllrO0HT+cQ/xqZVdPH9bpFPif+iRSqtbP7wabR4WFVE7E
+3m4jpbIYHS8ppTSRX/0e5wNZh+pscbc5DH638eYHo45+RPLy9OYordk744x0IBNu
+d2hDMXfPsoBIDkDG3NJQ2zFrhDJTltN18lZserijGoMbf95zRJUIGe/RQzzaYhAu
+ScvXFIUuJ5HpECc692cFNwwyMXTuAV4Ap67gnYd/6aTGE8nNbzs=
+=VPyE
 -----END PGP SIGNATURE-----
 
---T3zE+98w8eLxAp7Z--
+--blODXwCE9zYKAHZd--

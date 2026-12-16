@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437625;
-	b=lRQGCMyplNBL+jpyR4M4FOMMwJDQDs1B3Wfph4m+XxWuM00JgDTQEETnSIUeKVqG9mpv
-	 PFmid9sMKCO6+vGR263jT3AdlZ0tlkDcf5S1vwFueDLm6JvFOy5085nWwxtN7GsF1/Dk0
-	 zZP3L1YriXlc4Sz5fnjf6VhXBfcWkt9HJ7YZGDfhMMHat7fa3Zuyh8eAznY75WuM7F6iV
-	 +vqxccIkZIR9MlnRU9Vwr+P5cIRaPN9pGSaQAMS2/AzJ9yrLpFnXoNQUixhvONoM+X2NU
-	 1y8R/1YXj6ptypHVhbohmpnt1Rzl4dpgT3bUOY2qF4slTOeMOcaTyQahrnyMY6Fedlw==
+	t=1797438312;
+	b=SgRMcU5qPNrGojge2uftlFew3UrXw7cgiUAIdVgM4gyL1L/D4+Ctk4zWuypP71UoIDwT
+	 gERT9dS7JVzF0MhrhDl6HAbPkjZebPoaj4atxeuQVDVkChsT69FOos8ytPgNVO/ti6avb
+	 lS1Oa9hm5dmvMe5C+cE3BujG4ZI5XCND+MxlBfB+PvT/pn+oMHJDLtNz6CjcerW3MeW7C
+	 mDa2QPBHQC0QLOEplisrk4W0eVWQyD9eSHMecJtfHslxC2Rpw+2VpgGlY5KbnRQFouf2u
+	 yNIrya1zfnroia1gn5V5EGFzaXTQm/ga7s+2kRiNMy+GW907grfNsUlwC/Vm51yy61A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438312;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=3Q8HK9hIIS20HbXP38CNpptcLaNUNIQ7VEc9vSMv3+c=;
-	b=kKgtR7E9VgoOvTTO6AkH5JTSJaKJdTCvNrHl8/I55+q5gE57Bi1FdsINQjHhL/KgZymu
-	 295uZOpjhgzATQK10+hIFc/4CAv1Sziw92zsl7xrILGyP5RbDqQe8ttEZ3vfi7REQyOZ5
-	 UpWI6MEUuapwZJ6TzTG3Mx9W1Nc1x0LntN6yzRzq0DhiCUDBFuaBh4GlvyE46BmXrlW9a
-	 xp91tmXX52Dk5G3OfJTPjgDs3ELb3sGmmFswZ/SzoYEX/AonQ+jruXViyAw322D0+Rzn/
-	 WQM36Or+VE89pP9LOr6SPdeAYFY7mLi+ibbFISY80lJITlSoBVEF8LoRIJYKGBwlbtA==
+	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
+	b=idPV82EKZPejVVcTDZ3+m/+QDoOrbj3Pg9cnTi13bdw0WkDJCogIiCsc3O/8Sw1nW9GE
+	 hxSdt+2pLE89XUPhr1iVvfWVQrZrykVCpyuMA7zhWlzD3+Bo2dW4djjtpz9eJGJIsiQy3
+	 QlEnkKm+ciLSH465hyZhmL4pSFg4VIppFSE7F6nERuAMqaVKcGYMyuf4gNEdOXWHOYEzn
+	 xtdbqPxdcauYw1c5KGhFR8E4zImOwApyXGpj2nIbBHYAONimPO17V4j/3hwuUcmwXY8Mi
+	 j98fqjnbGHQh+BzbHxsOQh7/rguEnEujqp1P/K7tosfmrrhdPDja4Yfo3x5QYJbeVOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mB5l4cMF;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26782606A333;
-	Wed, 16 Dec 2026 16:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26782606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77626606A320
+	for <devicetree-compiler@vger.kernel.org>; Wed, 16 Dec 2026 16:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77626606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mB5l4cMF
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6E9994E419E2;
-	Wed, 16 Dec 2026 16:13:41 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 0BEB6C07293;
+	Wed, 16 Dec 2026 16:25:20 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 28E0360887;
-	Wed, 16 Dec 2026 16:13:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 29B9E103C1F79;
-	Wed, 16 Dec 2026 17:13:28 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BF13660887;
+	Wed, 16 Dec 2026 16:25:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37F4A103C1F71;
+	Wed, 16 Dec 2026 17:24:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797437616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797438301; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=3Q8HK9hIIS20HbXP38CNpptcLaNUNIQ7VEc9vSMv3+c=;
-	b=mB5l4cMF7y88U2iHABdPYhbYy9q6Q2t8L/KBGBoXjdJM4z4GrslVOkZNwBtEfgP+ajaSaQ
-	zGCyO3JxT/17TSubLVAQHiDBJBIkEHn10+I/DrhfSJVY7zNsU81XcGalbdFLc8Av5LLva1
-	tQM9pZbP09+cljL1mL7nIwO1Pj3Wnu2accmtWEytc2ehJDmi68zrAfP41o9oVp5q4R2zkN
-	EaSdYCkC+93JVItRzQC7C+d2M4F26/cKmCpvYYNIwZwIcJsl0jRIm9RzT0CQptasT0+113
-	ckBjA9sS0NMHqgMkyfxuh8mh+dEboYPCkn4/D/5dsEoyQwko19kykfLKWrd3NQ==
-Date: Wed, 16 Dec 2026 17:13:28 +0100
+	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
+	b=qfAbEbPiOxQAOiVbwH2cR+O9a0rQoBm8PDibY4oVdlabratMoCuNe9uWYGfAmI072S4D+J
+	NzyF/WKTR0ZyWR+pJq3/7XHCp33CkrqWHSLDPvwT4hjP4siFlZlWN6NSzFijm1c26AtPYE
+	kHQQat76sozoINjXeiXRUGLtgjQleOxqzgGfr21EU7uSZ6+QWPRKEUcLHpxn5f/OkKiC3p
+	tDG9KcfhafokZfSqaywmZtFVMqz7FB2WQ4gPXuDX2Dl25ECWKdi+TJmeXrWDbON7IdyuHY
+	Y+gYlgH+FPGiq0BqINqlwivRIYEvPyytyqsnY2LWAZ7crHRMMe8R7SNsCLNjlA==
+Date: Wed, 16 Dec 2026 17:24:56 +0100
 From: Herve Codina <herve.codina@bootlin.com>
 To: David Gibson <david@gibson.dropbear.id.au>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
@@ -64,13 +64,12 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
  devicetree-spec@vger.kernel.org, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
  <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 01/22] libfdt: Don't assume the root node is
- available at offset 0
-Message-ID: <20261216171328.42fb53ee@bootlin.com>
-In-Reply-To: <ayDVjzC26dZ4Xl2T@gractus.seuss>
+Subject: Re: [PATCH v4 02/22] tests: Add a test for fdt_root_offset()
+Message-ID: <20261216172456.4d0812a8@bootlin.com>
+In-Reply-To: <ayDWirKCgxXvlJNW@gractus.seuss>
 References: <20261126112239.636284-1-herve.codina@bootlin.com>
-	<20261126112239.636284-2-herve.codina@bootlin.com>
-	<ayDVjzC26dZ4Xl2T@gractus.seuss>
+	<20261126112239.636284-3-herve.codina@bootlin.com>
+	<ayDWirKCgxXvlJNW@gractus.seuss>
 Organization: Bootlin
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree-compiler@vger.kernel.org
@@ -88,184 +87,52 @@ X-Last-TLS-Session-Version: TLSv1.3
 
 Hi David,
 
-On Tue, 15 Dec 2026 16:52:43 +1100
+On Tue, 15 Dec 2026 16:56:39 +1100
 David Gibson <david@gibson.dropbear.id.au> wrote:
 
-...
-> > diff --git a/libfdt/fdt_ro.c b/libfdt/fdt_ro.c
-> > index 05903e39..1a4b3aec 100644
-> > --- a/libfdt/fdt_ro.c
-> > +++ b/libfdt/fdt_ro.c
-> > @@ -291,7 +291,7 @@ int fdt_path_offset_namelen(const void *fdt, const char *path, int namelen)
-> >  		while (*p == '/') {
-> >  			p++;
-> >  			if (p == end)
-> > -				return offset;
-> > +				goto terminate;
-> >  		}
-> >  		q = memchr(p, '/', end - p);
-> >  		if (! q)
-> > @@ -304,7 +304,13 @@ int fdt_path_offset_namelen(const void *fdt, const char *path, int namelen)
-> >  		p = q;
-> >  	}
-> >  
-> > -	return offset;
-> > +terminate:
-> > +	/*
-> > +	 * Return a single canonical offset for the root node: if the path
-> > +	 * resolved to offset 0 but the blob has FDT_NOP tags before the root,
-> > +	 * report the real root offset instead.
-> > +	 */
-> > +	return offset ? offset : fdt_root_offset(fdt);  
+> On Thu, Nov 26, 2026 at 12:22:19PM +0100, Herve Codina wrote:
+> > The fdt_root_offset() function has been recently introduced.
+> > 
+> > Add a specific test for this function.  
 > 
-> It would be more natural to unconditionally initialise offset to
-> fdt_root_offset() at the top of the function rather than special
-> casing this for path=="/".  With this draft it gets handled here for
-> path=="/" but for other cases fdt_root_offset() is still called, but
-> hidden within fdt_subnode_offset_namelen() -> fdt_check_node_offset_().
-> Clearer to always do it up front.
+> One nit noted below.  This can be folded into the first patch.
 
-Yes indeed, it will be changed in the next iteration.
+Ok, will be folded in the next iteration.
+
+> 
+> > 
+> > Signed-off-by: Herve Codina <herve.codina@bootlin.com>
+> > ---
+> >  tests/.gitignore     |  1 +
+> >  tests/Makefile.tests |  4 ++--
+> >  tests/meson.build    |  2 ++
+> >  tests/root_offset.c  | 45 +++++++++++++++++++++++++++++++++++++++++
+> >  tests/run_tests.sh   |  3 +++
+> >  tests/treegen.c      | 48 ++++++++++++++++++++++++++++++++++++++++++++
+> >  6 files changed, 101 insertions(+), 2 deletions(-)
+> >  create mode 100644 tests/root_offset.c
+> > 
 
 ...
 
-> > @@ -592,10 +602,17 @@ int fdt_get_path(const void *fdt, int nodeoffset, char *buf, int buflen)
-> >  		return -FDT_ERR_NOSPACE;
-> >  
-> >  	if (!can_assume(VALID_INPUT)
-> > -	    && ((err = fdt_check_node_offset_(fdt, nodeoffset)) < 0))
-> > +	    && ((err = fdt_check_node_offset_(fdt, &nodeoffset)) < 0))
-> >  		return err;
-> >  
-> > -	for (offset = 0, depth = 0;
-> > +	root_offset = fdt_root_offset(fdt);
-> > +	if (root_offset < 0)
-> > +		return root_offset;  
-> 
-> I don't think you need to add the temporary and separate check...
-> 
+> > +/* Tree with the root node at the offset 12 */
+> > +static struct buf make_root_offset_12(void)
+> > +{
+> > +	struct buf b = buf_init();
+> > +	size_t hdr;
+> > +	size_t p_int, p_sn_int;
 > > +
-> > +	if (!nodeoffset)
-> > +		nodeoffset = root_offset;
+> > +	hdr = emit_fdt_header(&b);
+> > +	emit_align(&b, 8);
 > > +
-> > +	for (offset = root_offset, depth = 0;  
+> > +	emit_rsvmap_empty(&b, hdr);
+> > +	emit_rsvmap_empty(&b, hdr);  
 > 
-> ... if you set offset = fdt_root_offset() here, then...
-> 
-> >  	     (offset >= 0) && (depth >= 0) && (offset <= nodeoffset);  
-> 
-> ... the offset >= 0 should catch failures from fdt_root_offset() just
-> like it does for fdt_next_node().
+> Why two calls to emit_rsvmap_empty()?
 
-Not directly offset = fdt_root_offset() in the for (...) but offset = root_offset.
+Oops, my mistake.
 
-I don't want to call fdt_root_offset() several times and I need it to:
-  a) start the loop
-  b) Update nodeoffset if the caller has passed nodeoffset == 0. Otherwise
-     the check offset <= nodeoffset in the for(...) is not correct.
-
-With that in mind, a temporary root_offset variable makes sense and so
-checking its validity as soon as possible (i.e. right after the assignment)
-makes sense too.
-
-> 
-> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
-> >  		while (pdepth > depth) {
-> > @@ -641,13 +658,21 @@ int fdt_supernode_atdepth_offset(const void *fdt, int nodeoffset,
-> >  {
-> >  	int offset, depth;
-> >  	int supernodeoffset = -FDT_ERR_INTERNAL;
-> > +	int root_offset;
-> >  
-> >  	FDT_RO_PROBE(fdt);
-> >  
-> >  	if (supernodedepth < 0)
-> >  		return -FDT_ERR_NOTFOUND;
-> >  
-> > -	for (offset = 0, depth = 0;
-> > +	root_offset = fdt_root_offset(fdt);
-> > +	if (root_offset < 0)
-> > +		return root_offset;
-> > +
-> > +	if (!nodeoffset)
-> > +		nodeoffset = root_offset;
-> > +
-> > +	for (offset = root_offset, depth = 0;  
-> 
-> Same comments as for fdt_get_path()
-
-Same reason related to why the root_offset variable is useful and
-why it is checked as soon as possible.
-
-> 
-> >  	     (offset >= 0) && (offset <= nodeoffset);
-> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
-> >  		if (depth == supernodedepth)
-
-...
-
-> > @@ -690,13 +718,20 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
-> >  {
-> >  #if FDT_PARENT_MAX_DEPTH
-> >  	int supernode[FDT_PARENT_MAX_DEPTH];
-> > -	int offset, depth;
-> > +	int root_offset, offset, depth;
-> >  #endif
-> >  	int nodedepth;
-> >  
-> >  #if FDT_PARENT_MAX_DEPTH
-> >  	FDT_RO_PROBE(fdt);
-> >  
-> > +	root_offset = fdt_root_offset(fdt);
-> > +	if (root_offset < 0)
-> > +		return root_offset;
-> > +
-> > +	if (!nodeoffset)
-> > +		nodeoffset = root_offset;
-> > +
-> >  	/*
-> >  	 * Walk the tree once, remembering the most recent node seen at each
-> >  	 * depth. On reaching the target node, its parent is the last node
-> > @@ -708,7 +743,7 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
-> >  	 * happens when nodeoffset does not name a node. Fall back in that
-> >  	 * case, so that the checks below reject it
-> >  	 */
-> > -	for (offset = 0, depth = 0;
-> > +	for (offset = root_offset, depth = 0;  
-> 
-> Same comments as for fdt_get_path().
-
-Same reason.
-
-> 
-> >  	     offset >= 0 && offset <= nodeoffset;
-> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
-
-...
-
-> > @@ -390,6 +390,12 @@ int fdt_add_subnode_namelen(void *fdt, int parentoffset,
-> >  
-> >  	FDT_RW_PROBE(fdt);
-> >  
-> > +	if (!parentoffset) {
-> > +		parentoffset = fdt_root_offset(fdt);
-> > +		if (parentoffset < 0)
-> > +			return parentoffset;
-> > +	}
-> > +  
-> 
-> Won't fdt_subnode_offset_namelen() already do the equivalent of this?
-
-We need parentoffset later in the function to insert the subnode at the
-correct offset. fdt_subnode_offset_namelen() won't help to get this
-offset.
-
-> 
-> >  	offset = fdt_subnode_offset_namelen(fdt, parentoffset, name, namelen);
-> >  	if (offset >= 0)
-> >  		return -FDT_ERR_EXISTS;
-> > diff --git a/libfdt/libfdt.h b/libfdt/libfdt.h
-> > index c69a18ed..7a1915a5 100644
+Will be fixed in the next iteration.
 
 Best regards,
 Hervé

@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438312;
-	b=SgRMcU5qPNrGojge2uftlFew3UrXw7cgiUAIdVgM4gyL1L/D4+Ctk4zWuypP71UoIDwT
-	 gERT9dS7JVzF0MhrhDl6HAbPkjZebPoaj4atxeuQVDVkChsT69FOos8ytPgNVO/ti6avb
-	 lS1Oa9hm5dmvMe5C+cE3BujG4ZI5XCND+MxlBfB+PvT/pn+oMHJDLtNz6CjcerW3MeW7C
-	 mDa2QPBHQC0QLOEplisrk4W0eVWQyD9eSHMecJtfHslxC2Rpw+2VpgGlY5KbnRQFouf2u
-	 yNIrya1zfnroia1gn5V5EGFzaXTQm/ga7s+2kRiNMy+GW907grfNsUlwC/Vm51yy61A==
+	t=1797438940;
+	b=L38Phg+j0ijXXMOzib4qc82vJZQEzNI36EHl96sGwkh7wCrdK+clHbsgfLLgLmCV75LM
+	 SsbPvK3MOeV8rQiR2H17ygJd0ycuyaH3KjUGYXU6prQkao9AdK7FQuJsfJ0cNk4+WbD7y
+	 LzkJsfEY4cZC9+H1Xw0L4GRJKE0ZthaBGCXF387isQ4gLZfIp++fHPaPTxiKpgUqqNyAm
+	 rsf+RvoX+bCyjTeG7EgaleisLa7+zPJjdRD7IoPNCCaHxYEUnU2txBiWvfnS1CO0HJesb
+	 pZW8d8XQ0w3D0Rew77Y/IusNkQyAJyENGXM6tXv0kSJA1SVniUXEuOzcPZ1DCt0gCrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438940;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
-	b=idPV82EKZPejVVcTDZ3+m/+QDoOrbj3Pg9cnTi13bdw0WkDJCogIiCsc3O/8Sw1nW9GE
-	 hxSdt+2pLE89XUPhr1iVvfWVQrZrykVCpyuMA7zhWlzD3+Bo2dW4djjtpz9eJGJIsiQy3
-	 QlEnkKm+ciLSH465hyZhmL4pSFg4VIppFSE7F6nERuAMqaVKcGYMyuf4gNEdOXWHOYEzn
-	 xtdbqPxdcauYw1c5KGhFR8E4zImOwApyXGpj2nIbBHYAONimPO17V4j/3hwuUcmwXY8Mi
-	 j98fqjnbGHQh+BzbHxsOQh7/rguEnEujqp1P/K7tosfmrrhdPDja4Yfo3x5QYJbeVOQ==
+	bh=cR0vBu604hVsM+ynE3DGCiBx4mtbuSiITcBEM4OJmIo=;
+	b=DBMRvDcFq8+VJU+g1R35tcRjgexYkd4qRSFv2dr+BWYJhMtUErz6pwRfVoxhfzfDj7kT
+	 8GTDk3jl7TEqq7Bxed+v5TwLpTnvoTiayYog5IFLBc3mcZPNZNvhNtElqoxfvJxhIsIHc
+	 FG/rVhIloZebHaLjxJlqpI0Lc0S29FnygJ7+Ee1GnUhyYTr6T9exiN+pHe02voxkGmcKZ
+	 eWAztdRYBrgyX18YHJQn+4XR2upwVbkMkM30H3pw9Paao4No0/RolysLVk9WdVJQyI2aE
+	 Ks2d8HFY95VTiWc1mTrJ4DnLvYSqUaGn3+qKgWZeg30lNarYRzfTkTUILNKW24D5CXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jXvUfBYu;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77626606A320
-	for <devicetree-compiler@vger.kernel.org>; Wed, 16 Dec 2026 16:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77626606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CE8606A32F;
+	Wed, 16 Dec 2026 16:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CE8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jXvUfBYu
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 0BEB6C07293;
-	Wed, 16 Dec 2026 16:25:20 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id DF1FE4E419E3;
+	Wed, 16 Dec 2026 16:35:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BF13660887;
-	Wed, 16 Dec 2026 16:25:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37F4A103C1F71;
-	Wed, 16 Dec 2026 17:24:58 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A2A7260887;
+	Wed, 16 Dec 2026 16:35:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 98A6F103C1F71;
+	Wed, 16 Dec 2026 17:35:24 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797438301; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797438931; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
-	b=qfAbEbPiOxQAOiVbwH2cR+O9a0rQoBm8PDibY4oVdlabratMoCuNe9uWYGfAmI072S4D+J
-	NzyF/WKTR0ZyWR+pJq3/7XHCp33CkrqWHSLDPvwT4hjP4siFlZlWN6NSzFijm1c26AtPYE
-	kHQQat76sozoINjXeiXRUGLtgjQleOxqzgGfr21EU7uSZ6+QWPRKEUcLHpxn5f/OkKiC3p
-	tDG9KcfhafokZfSqaywmZtFVMqz7FB2WQ4gPXuDX2Dl25ECWKdi+TJmeXrWDbON7IdyuHY
-	Y+gYlgH+FPGiq0BqINqlwivRIYEvPyytyqsnY2LWAZ7crHRMMe8R7SNsCLNjlA==
-Date: Wed, 16 Dec 2026 17:24:56 +0100
+	bh=cR0vBu604hVsM+ynE3DGCiBx4mtbuSiITcBEM4OJmIo=;
+	b=jXvUfBYu813Ja+cb12dT+57+cpTEBLNONlOzuf5EPtxbMmguT8ojNclgY6h+VGyoMRn/xa
+	rhpVqEl9ZBvESW+VPQiLMJbIyKXdphqNY+CPuoaooRV+BKDAxICnvWoLZN5DU6QAWd9zBi
+	CVFIsY/msze3XVq07SNloiUAFc36te2u46MzKzzswsLn167uv+19YzenYzghxV2nTSoiIG
+	yqKCUuq1ZQRLpRXShZUzEtq/bdFkEm/bYIpe99YtjfORy0IHSXsUnHn1gn5kRkbdh7eDoT
+	tI+EF7yEXPa4aVAveU6mxDSZZxM2jAdcDwZPuZN1B53slsv+YZ9Z5ByRYQwglg==
+Date: Wed, 16 Dec 2026 17:35:22 +0100
 From: Herve Codina <herve.codina@bootlin.com>
 To: David Gibson <david@gibson.dropbear.id.au>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
@@ -64,12 +64,13 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
  devicetree-spec@vger.kernel.org, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
  <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 02/22] tests: Add a test for fdt_root_offset()
-Message-ID: <20261216172456.4d0812a8@bootlin.com>
-In-Reply-To: <ayDWirKCgxXvlJNW@gractus.seuss>
+Subject: Re: [PATCH v4 05/22] tests: dtbs_equal_ordered: Add --noskip-nop
+ option
+Message-ID: <20261216173522.03d311bf@bootlin.com>
+In-Reply-To: <ayDYJS-mh-bXtefN@gractus.seuss>
 References: <20261126112239.636284-1-herve.codina@bootlin.com>
-	<20261126112239.636284-3-herve.codina@bootlin.com>
-	<ayDWirKCgxXvlJNW@gractus.seuss>
+	<20261126112239.636284-6-herve.codina@bootlin.com>
+	<ayDYJS-mh-bXtefN@gractus.seuss>
 Organization: Bootlin
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree-compiler@vger.kernel.org
@@ -85,54 +86,21 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi David,
-
-On Tue, 15 Dec 2026 16:56:39 +1100
+On Tue, 15 Dec 2026 17:03:33 +1100
 David Gibson <david@gibson.dropbear.id.au> wrote:
 
-> On Thu, Nov 26, 2026 at 12:22:19PM +0100, Herve Codina wrote:
-> > The fdt_root_offset() function has been recently introduced.
+> On Thu, Nov 26, 2026 at 12:22:22PM +0100, Herve Codina wrote:
+> > dtbs_equal_ordered skips FDT_NOP tags by default when it compares dtbs.
 > > 
-> > Add a specific test for this function.  
+> > Add an option to override this behavior and take into account FDT_NOP
+> > tags in dtbs comparison.  
 > 
-> One nit noted below.  This can be folded into the first patch.
-
-Ok, will be folded in the next iteration.
-
+> Logic looks fine, but "no skip nop" is an awkward double-negative (or
+> triple, if you could the "no" in "no-op").
 > 
-> > 
-> > Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-> > ---
-> >  tests/.gitignore     |  1 +
-> >  tests/Makefile.tests |  4 ++--
-> >  tests/meson.build    |  2 ++
-> >  tests/root_offset.c  | 45 +++++++++++++++++++++++++++++++++++++++++
-> >  tests/run_tests.sh   |  3 +++
-> >  tests/treegen.c      | 48 ++++++++++++++++++++++++++++++++++++++++++++
-> >  6 files changed, 101 insertions(+), 2 deletions(-)
-> >  create mode 100644 tests/root_offset.c
-> > 
+> I'd suggest --compare-nops or --cmp-nops instead.
 
-...
-
-> > +/* Tree with the root node at the offset 12 */
-> > +static struct buf make_root_offset_12(void)
-> > +{
-> > +	struct buf b = buf_init();
-> > +	size_t hdr;
-> > +	size_t p_int, p_sn_int;
-> > +
-> > +	hdr = emit_fdt_header(&b);
-> > +	emit_align(&b, 8);
-> > +
-> > +	emit_rsvmap_empty(&b, hdr);
-> > +	emit_rsvmap_empty(&b, hdr);  
-> 
-> Why two calls to emit_rsvmap_empty()?
-
-Oops, my mistake.
-
-Will be fixed in the next iteration.
+Ok, will change to --cmp-nops in the next iteration.
 
 Best regards,
 Hervé

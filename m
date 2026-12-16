@@ -1,70 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314890;
-	b=Fp13QEXsnEGR55ik/ad6EUbe8zOex2XWlV/f1NQZl9+0VmhSOr03UZOpn9c5txNanYhY
-	 aDzNBE+noaB2SaVPQKHPmCJR0a2g8r7Q99J5ukPuUdAsV+WEjd0H2ayPezX1OtOMks8Jh
-	 cfWou71EYHcPUk9v3gTzQN77DF35qIuMHu+mgOYQz3raDgFIPYDATWtS3er45EXPhKT86
-	 DhL4uxcucNIMkRTl0AhCUM+6HVS0QQycRe2y0qMEn5n3l8jEsrJvPestychiGlO0k1x4D
-	 gqqsAmEGugxSMJtOg+km6rRvnxxPIoWSiW9vCQMQueslhWu87FO1L0LtxwO/eh+Z9PQ==
+	t=1797437625;
+	b=lRQGCMyplNBL+jpyR4M4FOMMwJDQDs1B3Wfph4m+XxWuM00JgDTQEETnSIUeKVqG9mpv
+	 PFmid9sMKCO6+vGR263jT3AdlZ0tlkDcf5S1vwFueDLm6JvFOy5085nWwxtN7GsF1/Dk0
+	 zZP3L1YriXlc4Sz5fnjf6VhXBfcWkt9HJ7YZGDfhMMHat7fa3Zuyh8eAznY75WuM7F6iV
+	 +vqxccIkZIR9MlnRU9Vwr+P5cIRaPN9pGSaQAMS2/AzJ9yrLpFnXoNQUixhvONoM+X2NU
+	 1y8R/1YXj6ptypHVhbohmpnt1Rzl4dpgT3bUOY2qF4slTOeMOcaTyQahrnyMY6Fedlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314890;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=hV+9EKUATcwhsGmzG1sZoUUVs984Iq8KkYxiUdXy79Y=;
-	b=U4PoDGMXvmipdPQNstoZts0LYGwCnLdbyRPMq6xYPdMj6/DQ9/eayr9SlUE/i6eqvoCk
-	 HgBJBm0kqPApBNo/LzjoZNKXw96UK5vjIhI+F5Ck6pqghB2VEUgErl6K4rxLBGS5z2f3b
-	 Ok9CzhAhgPZcIzc+ytiRFlPotLU5NSDiSo7p70fsC8gnrRif5lBaovMH93rcnMNIDjfCW
-	 lKZpi8h4XIoDRoZL2Va07EgdPnf4xGwPLkd2FSBmmMtWcf68ylKClEReLiw2h83V3rqrD
-	 8vJ3FN4v/vJkPPAT/HHtNvu11IyeMixHDBH7BtPan41L+n/YCv+w9GGZoo8KWgbzJ7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437625;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=3Q8HK9hIIS20HbXP38CNpptcLaNUNIQ7VEc9vSMv3+c=;
+	b=kKgtR7E9VgoOvTTO6AkH5JTSJaKJdTCvNrHl8/I55+q5gE57Bi1FdsINQjHhL/KgZymu
+	 295uZOpjhgzATQK10+hIFc/4CAv1Sziw92zsl7xrILGyP5RbDqQe8ttEZ3vfi7REQyOZ5
+	 UpWI6MEUuapwZJ6TzTG3Mx9W1Nc1x0LntN6yzRzq0DhiCUDBFuaBh4GlvyE46BmXrlW9a
+	 xp91tmXX52Dk5G3OfJTPjgDs3ELb3sGmmFswZ/SzoYEX/AonQ+jruXViyAw322D0+Rzn/
+	 WQM36Or+VE89pP9LOr6SPdeAYFY7mLi+ibbFISY80lJITlSoBVEF8LoRIJYKGBwlbtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gibson.dropbear.id.au;
-	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
-	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=pXGhitTC;
-	arc=none smtp.remote-ip=150.107.74.76
-Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mB5l4cMF;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821CE606A6A5;
-	Tue, 15 Dec 2026 06:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821CE606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26782606A333;
+	Wed, 16 Dec 2026 16:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26782606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=pXGhitTC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=gibson.dropbear.id.au; s=202612; t=1797314881;
-	bh=hV+9EKUATcwhsGmzG1sZoUUVs984Iq8KkYxiUdXy79Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=pXGhitTC8dXJKra2FMyBS89AFmk5mLXb8zDu7AQOJN2O/mEhqP3E+jE3WSXq6MiDE
-	 kNRA1f+QJ6lohvrY2ndnXktqOwY0MseQrD1XGBMtG1fdsrjwo85L0V9FOxsSYtOBRX
-	 RfjUdjShDDP8mono9wEdWCb9ZsbQxjIucSVB1x63pSbXquz7XEDySVWeeGha4lKU+J
-	 b49u5vgSV/9jOqV68X/EIWWJNcdMXDU4cvZbf0HxN5IqKtMRtSenZvS4SrpEe9YYY7
-	 Btvxr05XdJxO0koO0qPpC/uSNy29Y1+BaMBr+gyChh6UxWSwKbyHWpJUVOPLsXKNzE
-	 ACEjX9zcqvrBA==
-Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
-	id 4jpRRj6msBz4wJL; Tue, 15 Dec 2026 17:08:01 +1100 (AEDT)
-Date: Tue, 15 Dec 2026 17:07:57 +1100
-From: David Gibson <david@gibson.dropbear.id.au>
-To: Herve Codina <herve.codina@bootlin.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mB5l4cMF
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6E9994E419E2;
+	Wed, 16 Dec 2026 16:13:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 28E0360887;
+	Wed, 16 Dec 2026 16:13:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 29B9E103C1F79;
+	Wed, 16 Dec 2026 17:13:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797437616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=3Q8HK9hIIS20HbXP38CNpptcLaNUNIQ7VEc9vSMv3+c=;
+	b=mB5l4cMF7y88U2iHABdPYhbYy9q6Q2t8L/KBGBoXjdJM4z4GrslVOkZNwBtEfgP+ajaSaQ
+	zGCyO3JxT/17TSubLVAQHiDBJBIkEHn10+I/DrhfSJVY7zNsU81XcGalbdFLc8Av5LLva1
+	tQM9pZbP09+cljL1mL7nIwO1Pj3Wnu2accmtWEytc2ehJDmi68zrAfP41o9oVp5q4R2zkN
+	EaSdYCkC+93JVItRzQC7C+d2M4F26/cKmCpvYYNIwZwIcJsl0jRIm9RzT0CQptasT0+113
+	ckBjA9sS0NMHqgMkyfxuh8mh+dEboYPCkn4/D/5dsEoyQwko19kykfLKWrd3NQ==
+Date: Wed, 16 Dec 2026 17:13:28 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: David Gibson <david@gibson.dropbear.id.au>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
-	Ayush Singh <ayush@beagleboard.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
-	Hui Pu <hui.pu@gehealthcare.com>,
-	Ian Ray <ian.ray@gehealthcare.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 09/22] util.h: Add missing <stdio.h>
-Message-ID: <ayDZPLBQVICzVPgY@gractus.seuss>
+ Conor Dooley <conor+dt@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, Kieran Bingham
+ <kieran.bingham@ideasonboard.com>, Frank Li <Frank.Li@nxp.com>, David
+ Lechner <dlechner@baylibre.com>, Ayush Singh <ayush@beagleboard.org>, Geert
+ Uytterhoeven <geert@linux-m68k.org>, devicetree-compiler@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree-spec@vger.kernel.org, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
+ <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 01/22] libfdt: Don't assume the root node is
+ available at offset 0
+Message-ID: <20261216171328.42fb53ee@bootlin.com>
+In-Reply-To: <ayDVjzC26dZ4Xl2T@gractus.seuss>
 References: <20261126112239.636284-1-herve.codina@bootlin.com>
- <20261126112239.636284-10-herve.codina@bootlin.com>
+	<20261126112239.636284-2-herve.codina@bootlin.com>
+	<ayDVjzC26dZ4Xl2T@gractus.seuss>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree-compiler@vger.kernel.org
 List-Id: <devicetree-compiler.vger.kernel.org>
 List-Post: <mailto:devicetree-compiler@vger.kernel.org>
@@ -74,72 +82,190 @@ List-Unsubscribe: <mailto:devicetree-compiler+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree-compiler+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="G5RXF63m/HH6Ywpf"
-Content-Disposition: inline
-In-Reply-To: <20261126112239.636284-10-herve.codina@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
---G5RXF63m/HH6Ywpf
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi David,
 
-On Thu, Nov 26, 2026 at 12:22:26PM +0100, Herve Codina wrote:
-> util.h defines static inline functions which use fprintf() and similar
-> functions.
->=20
-> In order to include util.h without the need to include stdio.h before
-> util.h, add the missing stdio.h directly to util.h.
->=20
-> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
+On Tue, 15 Dec 2026 16:52:43 +1100
+David Gibson <david@gibson.dropbear.id.au> wrote:
 
-Sensible independent of the rest of the series, so I've applied it.
+...
+> > diff --git a/libfdt/fdt_ro.c b/libfdt/fdt_ro.c
+> > index 05903e39..1a4b3aec 100644
+> > --- a/libfdt/fdt_ro.c
+> > +++ b/libfdt/fdt_ro.c
+> > @@ -291,7 +291,7 @@ int fdt_path_offset_namelen(const void *fdt, const char *path, int namelen)
+> >  		while (*p == '/') {
+> >  			p++;
+> >  			if (p == end)
+> > -				return offset;
+> > +				goto terminate;
+> >  		}
+> >  		q = memchr(p, '/', end - p);
+> >  		if (! q)
+> > @@ -304,7 +304,13 @@ int fdt_path_offset_namelen(const void *fdt, const char *path, int namelen)
+> >  		p = q;
+> >  	}
+> >  
+> > -	return offset;
+> > +terminate:
+> > +	/*
+> > +	 * Return a single canonical offset for the root node: if the path
+> > +	 * resolved to offset 0 but the blob has FDT_NOP tags before the root,
+> > +	 * report the real root offset instead.
+> > +	 */
+> > +	return offset ? offset : fdt_root_offset(fdt);  
+> 
+> It would be more natural to unconditionally initialise offset to
+> fdt_root_offset() at the top of the function rather than special
+> casing this for path=="/".  With this draft it gets handled here for
+> path=="/" but for other cases fdt_root_offset() is still called, but
+> hidden within fdt_subnode_offset_namelen() -> fdt_check_node_offset_().
+> Clearer to always do it up front.
 
-> ---
->  util.h | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/util.h b/util.h
-> index 800f2e2c..3e2ebaab 100644
-> --- a/util.h
-> +++ b/util.h
-> @@ -6,6 +6,7 @@
->  #include <stdarg.h>
->  #include <stdbool.h>
->  #include <getopt.h>
-> +#include <stdio.h>
-> =20
->  /*
->   * Copyright 2011 The Chromium Authors, All Rights Reserved.
-> --=20
-> 2.56.1
->=20
->=20
+Yes indeed, it will be changed in the next iteration.
 
---=20
-David Gibson (he or they)	| I'll have my music baroque, and my code
-david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
-				| around.
-http://www.ozlabs.org/~dgibson
+...
 
---G5RXF63m/HH6Ywpf
-Content-Type: application/pgp-signature; name=signature.asc
+> > @@ -592,10 +602,17 @@ int fdt_get_path(const void *fdt, int nodeoffset, char *buf, int buflen)
+> >  		return -FDT_ERR_NOSPACE;
+> >  
+> >  	if (!can_assume(VALID_INPUT)
+> > -	    && ((err = fdt_check_node_offset_(fdt, nodeoffset)) < 0))
+> > +	    && ((err = fdt_check_node_offset_(fdt, &nodeoffset)) < 0))
+> >  		return err;
+> >  
+> > -	for (offset = 0, depth = 0;
+> > +	root_offset = fdt_root_offset(fdt);
+> > +	if (root_offset < 0)
+> > +		return root_offset;  
+> 
+> I don't think you need to add the temporary and separate check...
+> 
+> > +
+> > +	if (!nodeoffset)
+> > +		nodeoffset = root_offset;
+> > +
+> > +	for (offset = root_offset, depth = 0;  
+> 
+> ... if you set offset = fdt_root_offset() here, then...
+> 
+> >  	     (offset >= 0) && (depth >= 0) && (offset <= nodeoffset);  
+> 
+> ... the offset >= 0 should catch failures from fdt_root_offset() just
+> like it does for fdt_next_node().
 
------BEGIN PGP SIGNATURE-----
+Not directly offset = fdt_root_offset() in the for (...) but offset = root_offset.
 
-iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg2TwACgkQzQJF27ox
-2GcR1g//c+KncUgyMHAe3Cm9mgA91M4H6wB/mtTCUB9biLhkZSD4JgtxiqU9yJ0c
-OEXeDfsu17eD+bLLFnGu0M6j7Fbv0J8IaWrZxZzDM9l+GREEg+ePssxNAeT7wxyH
-ImYe081H+Vox7g3mWii0085BkNmrTc/KNhrsokaTb/BQulkZ451SrD8uAXcX4mmi
-Hwxj2Rgwje6J9y5FvPzhrtBnkkeEE0OQltH8F6rL6u4yN5cdzS/piXcliVcs80az
-8MHl3jlA/+8Xz8wjpB5EBT1vD/K2GBhDq8c9t3fbxqr2HQTcMW/r1h4A4SxPviyU
-mnDA80qhJZi5Yvmc3PaxNlHsfKwHxJxrCPgx7jSQx65sDDmh6FOJwTGrE6HH1o6J
-fVoz/C0mqnn0AZ7sLQojdzJCRjB+eswpYgPvJQEbNMiz5ejn9PndayNS8FRsBOSM
-49Gwwt/J/T+/ClS0rq51TkK6nOHElTFiyhiiEgmred/tAJf46JFcm6ugjYErG3Ly
-t+HipGTkuBSGAUUkpc2BwxtlYr2HRH04gTeFK6ybc5JZZg3gl8aIMn60N6OJVIl2
-FxQbqLcXQAo2qjolojbTppM4JLJ64/kggPtK5MGP9cNIr0Tqn++O4sLkPq+Z2rNE
-PvPq7n/c1MeAzxJHFyY/TgM4ynsRc6wkYZZoy9VXsyMKoFmM+3I=
-=a84U
------END PGP SIGNATURE-----
+I don't want to call fdt_root_offset() several times and I need it to:
+  a) start the loop
+  b) Update nodeoffset if the caller has passed nodeoffset == 0. Otherwise
+     the check offset <= nodeoffset in the for(...) is not correct.
 
---G5RXF63m/HH6Ywpf--
+With that in mind, a temporary root_offset variable makes sense and so
+checking its validity as soon as possible (i.e. right after the assignment)
+makes sense too.
+
+> 
+> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
+> >  		while (pdepth > depth) {
+> > @@ -641,13 +658,21 @@ int fdt_supernode_atdepth_offset(const void *fdt, int nodeoffset,
+> >  {
+> >  	int offset, depth;
+> >  	int supernodeoffset = -FDT_ERR_INTERNAL;
+> > +	int root_offset;
+> >  
+> >  	FDT_RO_PROBE(fdt);
+> >  
+> >  	if (supernodedepth < 0)
+> >  		return -FDT_ERR_NOTFOUND;
+> >  
+> > -	for (offset = 0, depth = 0;
+> > +	root_offset = fdt_root_offset(fdt);
+> > +	if (root_offset < 0)
+> > +		return root_offset;
+> > +
+> > +	if (!nodeoffset)
+> > +		nodeoffset = root_offset;
+> > +
+> > +	for (offset = root_offset, depth = 0;  
+> 
+> Same comments as for fdt_get_path()
+
+Same reason related to why the root_offset variable is useful and
+why it is checked as soon as possible.
+
+> 
+> >  	     (offset >= 0) && (offset <= nodeoffset);
+> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
+> >  		if (depth == supernodedepth)
+
+...
+
+> > @@ -690,13 +718,20 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
+> >  {
+> >  #if FDT_PARENT_MAX_DEPTH
+> >  	int supernode[FDT_PARENT_MAX_DEPTH];
+> > -	int offset, depth;
+> > +	int root_offset, offset, depth;
+> >  #endif
+> >  	int nodedepth;
+> >  
+> >  #if FDT_PARENT_MAX_DEPTH
+> >  	FDT_RO_PROBE(fdt);
+> >  
+> > +	root_offset = fdt_root_offset(fdt);
+> > +	if (root_offset < 0)
+> > +		return root_offset;
+> > +
+> > +	if (!nodeoffset)
+> > +		nodeoffset = root_offset;
+> > +
+> >  	/*
+> >  	 * Walk the tree once, remembering the most recent node seen at each
+> >  	 * depth. On reaching the target node, its parent is the last node
+> > @@ -708,7 +743,7 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
+> >  	 * happens when nodeoffset does not name a node. Fall back in that
+> >  	 * case, so that the checks below reject it
+> >  	 */
+> > -	for (offset = 0, depth = 0;
+> > +	for (offset = root_offset, depth = 0;  
+> 
+> Same comments as for fdt_get_path().
+
+Same reason.
+
+> 
+> >  	     offset >= 0 && offset <= nodeoffset;
+> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
+
+...
+
+> > @@ -390,6 +390,12 @@ int fdt_add_subnode_namelen(void *fdt, int parentoffset,
+> >  
+> >  	FDT_RW_PROBE(fdt);
+> >  
+> > +	if (!parentoffset) {
+> > +		parentoffset = fdt_root_offset(fdt);
+> > +		if (parentoffset < 0)
+> > +			return parentoffset;
+> > +	}
+> > +  
+> 
+> Won't fdt_subnode_offset_namelen() already do the equivalent of this?
+
+We need parentoffset later in the function to insert the subnode at the
+correct offset. fdt_subnode_offset_namelen() won't help to get this
+offset.
+
+> 
+> >  	offset = fdt_subnode_offset_namelen(fdt, parentoffset, name, namelen);
+> >  	if (offset >= 0)
+> >  		return -FDT_ERR_EXISTS;
+> > diff --git a/libfdt/libfdt.h b/libfdt/libfdt.h
+> > index c69a18ed..7a1915a5 100644
+
+Best regards,
+Hervé

@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797630682;
-	b=uebVXYW2rg5b8wSL3TfDJxxYQgLX3VTEAmGp6vyCGusLSEmDMTGKpRJO83GW1FwjcLdk
-	 bAA3G3Omc16+7yFkAhxr9ndJBz9rczt7tuKV8uAcuF252RL/PJ+i1nReWBzeo0DBEBS8s
-	 9htS+zs1b7MI1rBIrID2Wne14/BRdBcCQDvu2qhb0h3nZLbf9+sRaKQor48Itxs1c14al
-	 K12ZXH7Q9CYQ0VaHnOfboly4GbvfUQ6tbc4helIYv1KCsJMa6yWKM4VzRRKMwp8ECvt03
-	 WAjLW/dakmNtjUtvwGXv6SHRLTqA+QSXU72JpqdFIJV7huBJ08DfJucJwPJTXrqXyAQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630682;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-	b=aSXfo0qKbO+rgj6lrc5NclpYD8GeC+OS7ccjepJw4kIoyZPb6wG14zQwbASZWWk4Bpq5
-	 AkqSk+9l0L7mcVAN2eWrRs4+kriHMyO3qtfWssz8EpPvpca8THK3HYYLJZZnj+HStmmCC
-	 Y08200POgqgFZmDJjjsaSTg3lAiVjhlMqQzhzEGcSXPP7Bi+zmSwfZkX7ggvINj/tA/Sk
-	 yq5bR8krNr056t4r8/JM6lB3HAYrwHz18w7ZrkF/sWXdZGwpmnieAbaXUgsKeesrOq4pJ
-	 IEYCu+XNbW2e2uRNTCd7+7UKpoP9zCp1un86j5vRTnkVHhXVs5zfPv71pI7nQ6hpR2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798607603;
+	b=u93lq1HSsqvc2eFKoSW908mB3b/ziYsqtsj7ls26c4CzfH7/qlpt6vUbyOHUtbaPkZ6j
+	 ODxtj7z9/Mi+KhtenDw8yUzneXLDm7ciFeKaI5woy9YU1bGDfbAFUdYpY90JK8Dwa4+uA
+	 cDa1tEDbSc7YAlb3ayCpo3zwAdxwg8vFyNKcVUof/HzDklq/sAERdKG7evp0gMcYDCNrD
+	 HEtVxGRyFnwRJCVvQdOFiX5djVP4/MmvvMhIS82Ilx88mt8hCEfoCmZINr93qAeYEr1AR
+	 x/Zu/NadrgCDRAI+oqDI29U7a/YzF2Z0Qrd6ykS8wmh5XP1JXk1vhrnqb05eatKWG8A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798607603;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=BSQ15+vxqDjhZo7MhAD8M7U3Jv+7drwNEf8G8gQdfBc=;
+	b=HoPQsJt9y+CH+E14h5RCFS/b1y1n0H3FfNjrFuNGdKIG2mFYfJyvrEY+Oi8aDWIMceZd
+	 IO/lNpbhSeNASJD6W8e5NH9Ks8nn/swUxZn9zKmbEPNqgYOj1ybWcgFZaVrp7f4S4haU+
+	 lrMoDmj7N3gyNXNmHVADCo6N5dUpFw7F8o02r2oGk/tj66NE7wXJ3vYqYDFVXAO244Wtx
+	 G3P9MaoBz2QlMVJyatEJjOuB/QWmxGuopQxhZRVN3YSURj8Prww2VtK4oP/99WJQDad58
+	 xR3+5l+ma45vjOu+2Sb5LCBNWbNz4ysJgBo3SfcOG+ffU5yc/ia1nEzhq7rLf8942kg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gibson.dropbear.id.au;
+	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=eSIMS3XF;
+	arc=none smtp.remote-ip=150.107.74.76
+Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E468606A331
-	for <Devicetree-compiler@vger.kernel.org>; Fri, 18 Dec 2026 21:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E468606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2309F606A31F;
+	Wed, 30 Dec 2026 05:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2309F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3088015a12.0
-        for <Devicetree-compiler@vger.kernel.org>; Fri, 18 Dec 2026 13:51:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797630680; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r1io6HCU791b3NShjIZiLOYFlr7RkofU4Aw78p/b+Iizm/JVq17bQ1rXeNh/Lsql2n
-         0DRnuibITJnz9TQfjBfRiF72kqM+4PQ01MY+Nz1T+fnCSarfiNiLv4B5xZHvH4PHaK2j
-         Zr/PS6k2zhnPCubs1PSIv2ep9jnfifodwy+tmQtf2/pTAKXdkYE4s9O0dekaDnYHEdIP
-         QFeEpL+MmQyEMPdz5ZvytSMMuTiIVmPlcAkDJozp50l3sMczUDxFT2BcU7Z+wL/w1m9K
-         249prGLqOoyAhkQzt0YvpGSuYs3y9T9YzH6rVtMD1/chUnrHRUfLLtZeVSDwatRQ175i
-         LbMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        fh=oE1ig9Hi3ZLYwFez2Tyc+n+hOQExIRnpFipsaDUXXUU=;
-        b=dFsV9ShSUC/TsIL9HYvGEc8yXgzzj7+e5/tFNv+EZNL8I4ADTPedjpvn0AjMGpKdfM
-         K68PtBZNZQZoiz0czWpz6LDzK3/IHHo+YOQGnxWByJmfpfmHW68L+ETMEtoQXK9wkAGC
-         C63JfWosXkr+hzXwWHuYJRCNW5m0iQKel254Sh4Zt6gRA4338UU5Of5vMMrwcIDF+BA2
-         vub8aoPiFdkaYNPUv7IUaPR4L9f0ZDEqzoZq27AjHfZUdYcMwXzRqx2Y4521vS02tHHl
-         IaCyppzBqyXlx2m0ZGc3AJJURKLJmoq8rkZ9aFdzGvUMCxc9rpHPDYZvTgDCw11rLllK
-         ck9Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=eSIMS3XF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797630680; x=1798235480; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=P5Maw209lG7IYFWUoK06chLCe13TacoM1moM88Qn4Ge2zObU5YsUGbiPd4qHONwgwn
-         beSrzJSp05APHsDi1m805SKM7xesNeUJv6Jj5Su4SwjvObpmec4o13gu3ULg37qXxmxr
-         ur9mITtyrKQMfZTJsIE273vRq9f/7Phw/YZMs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630680; x=1798235480;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=MdYlXCHW9MoQtt7jnGg+lmLLb7VeJEvfHv2wY9/E8GUpOXnpvI0wJ5Lg7lT4zpqoUv
-         ULfmH4cMattVXQm30BvSDsYi/JRRuDJOdMq5llJv+9GghvL8ruQDNVuZWQGkxjNhqIX3
-         pURa6c4cRjrMv+Y+0hEvNPweH4yEtL6kaEqE6Avff44spOR8ujIDus7loYpPShqaUaaF
-         jJeYhOQqTax+PTJ0QxCG0gPPdOJ4OQxoR6SxUIo6+rHjwCsOn8egG3DLr6WLKYtg7FRJ
-         p/Y0qf405u1rI4bR6GuZZvP8AxcUBrgnUznLNpGnUZANi9nVuXjMKCrxBfLozWyPzCCO
-         Bsqw==
-X-Gm-Message-State: AB4q+uFYQzopuPxgDl4Yqx1/aFWUtO2iM+mlw1BqmziDmGkNssoyZFyh
-	o2ChebfBUCnsjZf4A0uBxUXVEjba5mS1q7ujFpZGc+x921BHm6rYMJVFYBIzZ+MhXGJx25TxlUG
-	dxLh1uDMA/LVkcBevgETXo729cR6gHZ4MQFYgOyAO
-X-Gm-Gg: AZFdTZelXNwhmIZoEnVX1tY0WxrSds0V4IWIVL8foU06jPe8JyVPkq9bb+MUageDzgm
-	XLqf0dyaQmOSf+wY8Vj9IG/3JEBlXgcGtcrSr6AS/oA4wVEeUQzaAY/rA5RduhyNwiBzpuM/S4r
-	Lm8iA745d/YGioUF4TkyuSEWQIkcgypHlf1QXYXcqplBiYNKmpzEw00ED4AETBXvrw6uxdW9jqu
-	a+zE5nmqaWfmg0JP+I6D7tseCRH3gJezsTRNrDMggPTSVHj+ew3CwqP4MteY3ctq65osM3rSoUX
-	P0byUOk30nl23XOXNqf4AukD2hf2jltJPeBdO91RiWF6ko8vdBDtMweJuRQ6uraWa740GvAAC48
-	Yk5Ool9/+W6Pkkl/7YzwGzSBtH//uGOx4FMPP2prvRxuH7t8aSlVoSr2Fm2TV3PPu/3ICLrt4vs
-	OzFvAX6xXDiq3/yjJs
-X-Received: by 2002:a05:6402:c11b:b0:6c6:b09a:ac8c with SMTP id
- 4fb4d7f45d1cf-6cb36444920mr3313398a12.39.1797630680488; Fri, 18 Dec 2026
- 13:51:20 -0800 (PST)
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 16:51:18 -0500
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 15:01:27 -0800
+	d=gibson.dropbear.id.au; s=202612; t=1798607593;
+	bh=BSQ15+vxqDjhZo7MhAD8M7U3Jv+7drwNEf8G8gQdfBc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=eSIMS3XFBPIJo0oaKjkMreQ9vYCiLADl1ZX8uD7qBJuGn88khQ3Q7C+QGXXZ+ze0O
+	 R0bkwKZeVEmdHlaY/xZ+IepvGdWD9xhc+TIbQQ9q1SC7dzAmJcieiEpPWfomBtugS0
+	 /mdcXgniRvY8usbmldmC4PRD7utDoC7n23l7k0dJwXATxhv/dt0o9zLvR0izXJNNnQ
+	 +ofMtc5yfQfRDr6sZTZP1CqahyER7pBGr/fynCvB652QrcvZk2kFBVrz605HTqOw42
+	 mdEfAAE0pxKetTg8ki2MSShEsB2WkFx5Le3TZC5QLCuHXQEAeTs32Jlrmt+rmqLzK7
+	 W14geP4N+7mXA==
+Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
+	id 4jzdWY4Hlmz4wH8; Wed, 30 Dec 2026 16:13:13 +1100 (AEDT)
+Date: Wed, 30 Dec 2026 16:13:05 +1100
+From: David Gibson <david@gibson.dropbear.id.au>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
+	Ayush Singh <ayush@beagleboard.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
+	Hui Pu <hui.pu@gehealthcare.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 01/22] libfdt: Don't assume the root node is available
+ at offset 0
+Message-ID: <azSSy69m22iZfXIW@gractus.seuss>
+References: <20261126112239.636284-1-herve.codina@bootlin.com>
+ <20261126112239.636284-2-herve.codina@bootlin.com>
+ <ayDVjzC26dZ4Xl2T@gractus.seuss>
+ <20261216171328.42fb53ee@bootlin.com>
 X-Mailing-List: devicetree-compiler@vger.kernel.org
 List-Id: <devicetree-compiler.vger.kernel.org>
 List-Post: <mailto:devicetree-compiler@vger.kernel.org>
@@ -104,62 +77,246 @@ List-Unsubscribe: <mailto:devicetree-compiler+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree-compiler+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261113210918.356261-1-dianders@chromium.org>
-References: <20261113210918.356261-1-dianders@chromium.org>
-From: Simon Glass <sjg@chromium.org>
-Date: Fri, 18 Dec 2026 16:51:18 -0500
-X-Gm-Features: Aa3M54pW3FO-g-bCz6J0XlLRi3pq81TLmfKe8aK6PK2bLkpjm7Y3c-2r5ROsBZs
-Message-ID: <CAFLszTi_C+dJY6j4CF2ermA033PFBW6jMNGoYe2vstziiXLOjg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/5] arm64: Add FIT configurations for
- sc7180-trogdor and google,lga
-To: dianders@chromium.org
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
-	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Bjorn Andersson <andersson@kernel.org>, David Sterba <dsterba@suse.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner <manuelebnerli@mailbox.org>, 
-	Marco Elver <elver@google.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Nick Terrell <terrelln@fb.com>, 
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cros-qcom-dts-watchers@chromium.org, 
-	linux-doc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	workflows@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="h1R8XSe+HwSrPUsI"
+Content-Disposition: inline
+In-Reply-To: <20261216171328.42fb53ee@bootlin.com>
 
-Hi Doug,
+--h1R8XSe+HwSrPUsI
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
+On Wed, Dec 16, 2026 at 05:13:28PM +0100, Herve Codina wrote:
+> Hi David,
+>=20
+> On Tue, 15 Dec 2026 16:52:43 +1100
+> David Gibson <david@gibson.dropbear.id.au> wrote:
+>=20
+> ...
+> > > diff --git a/libfdt/fdt_ro.c b/libfdt/fdt_ro.c
+> > > index 05903e39..1a4b3aec 100644
+> > > --- a/libfdt/fdt_ro.c
+> > > +++ b/libfdt/fdt_ro.c
+> > > @@ -291,7 +291,7 @@ int fdt_path_offset_namelen(const void *fdt, cons=
+t char *path, int namelen)
+> > >  		while (*p =3D=3D '/') {
+> > >  			p++;
+> > >  			if (p =3D=3D end)
+> > > -				return offset;
+> > > +				goto terminate;
+> > >  		}
+> > >  		q =3D memchr(p, '/', end - p);
+> > >  		if (! q)
+> > > @@ -304,7 +304,13 @@ int fdt_path_offset_namelen(const void *fdt, con=
+st char *path, int namelen)
+> > >  		p =3D q;
+> > >  	}
+> > > =20
+> > > -	return offset;
+> > > +terminate:
+> > > +	/*
+> > > +	 * Return a single canonical offset for the root node: if the path
+> > > +	 * resolved to offset 0 but the blob has FDT_NOP tags before the ro=
+ot,
+> > > +	 * report the real root offset instead.
+> > > +	 */
+> > > +	return offset ? offset : fdt_root_offset(fdt); =20
+> >=20
+> > It would be more natural to unconditionally initialise offset to
+> > fdt_root_offset() at the top of the function rather than special
+> > casing this for path=3D=3D"/".  With this draft it gets handled here for
+> > path=3D=3D"/" but for other cases fdt_root_offset() is still called, but
+> > hidden within fdt_subnode_offset_namelen() -> fdt_check_node_offset_().
+> > Clearer to always do it up front.
+>=20
+> Yes indeed, it will be changed in the next iteration.
 
-> 1. It uses a checked-in `.fitconfig` configuration file alongside the
->    `.dts` files to select which DTBs belong in the FIT image and to
->    associate metadata with each board's configuration in
->    `scripts/make_fit.py` [1].
+Great.
 
-Thanks for reworking this - it is a lot smaller and simpler than v1.
+> ...
+>=20
+> > > @@ -592,10 +602,17 @@ int fdt_get_path(const void *fdt, int nodeoffse=
+t, char *buf, int buflen)
+> > >  		return -FDT_ERR_NOSPACE;
+> > > =20
+> > >  	if (!can_assume(VALID_INPUT)
+> > > -	    && ((err =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0))
+> > > +	    && ((err =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0))
+> > >  		return err;
+> > > =20
+> > > -	for (offset =3D 0, depth =3D 0;
+> > > +	root_offset =3D fdt_root_offset(fdt);
+> > > +	if (root_offset < 0)
+> > > +		return root_offset; =20
+> >=20
+> > I don't think you need to add the temporary and separate check...
+> >=20
+> > > +
+> > > +	if (!nodeoffset)
+> > > +		nodeoffset =3D root_offset;
+> > > +
+> > > +	for (offset =3D root_offset, depth =3D 0; =20
+> >=20
+> > ... if you set offset =3D fdt_root_offset() here, then...
+> >=20
+> > >  	     (offset >=3D 0) && (depth >=3D 0) && (offset <=3D nodeoffset);=
+ =20
+> >=20
+> > ... the offset >=3D 0 should catch failures from fdt_root_offset() just
+> > like it does for fdt_next_node().
+>=20
+> Not directly offset =3D fdt_root_offset() in the for (...) but offset =3D=
+ root_offset.
+>=20
+> I don't want to call fdt_root_offset() several times and I need it to:
+>   a) start the loop
+>   b) Update nodeoffset if the caller has passed nodeoffset =3D=3D 0. Othe=
+rwise
+>      the check offset <=3D nodeoffset in the for(...) is not correct.
+>=20
+> With that in mind, a temporary root_offset variable makes sense and so
+> checking its validity as soon as possible (i.e. right after the assignmen=
+t)
+> makes sense too.
 
-On v1 you said the list would need to be updated in parallel with the
-Makefile but you didn't see a significantly better way to do it, and
-that you wanted the list to limit which DTBs get compiled. Both are
-fair, but the trogdor file shows the cost: it holds nothing but the 47
-section headers already listed in qcom/Makefile, so a new trogdor
-board added to the Makefile is silently left out of the FIT unless
-someone also updates the .fitconfig file. Since you are reworking the
-format for v3 anyway (the dtb-dir section), perhaps a section name
-could be a glob such as 'sc7180-trogdor-*.dtb' ? That still limits
-what is compiled, since the filter in Makefile.dtbs can take the same
-pattern with % in place of * and match it against all-dtb. A family
-with no per-board metadata then needs only one line, and lga can still
-use one section per board. What do you think?
+Ah, good point.
 
-Regards,
-Simon
+> >=20
+> > >  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
+> > >  		while (pdepth > depth) {
+> > > @@ -641,13 +658,21 @@ int fdt_supernode_atdepth_offset(const void *fd=
+t, int nodeoffset,
+> > >  {
+> > >  	int offset, depth;
+> > >  	int supernodeoffset =3D -FDT_ERR_INTERNAL;
+> > > +	int root_offset;
+> > > =20
+> > >  	FDT_RO_PROBE(fdt);
+> > > =20
+> > >  	if (supernodedepth < 0)
+> > >  		return -FDT_ERR_NOTFOUND;
+> > > =20
+> > > -	for (offset =3D 0, depth =3D 0;
+> > > +	root_offset =3D fdt_root_offset(fdt);
+> > > +	if (root_offset < 0)
+> > > +		return root_offset;
+> > > +
+> > > +	if (!nodeoffset)
+> > > +		nodeoffset =3D root_offset;
+> > > +
+> > > +	for (offset =3D root_offset, depth =3D 0; =20
+> >=20
+> > Same comments as for fdt_get_path()
+>=20
+> Same reason related to why the root_offset variable is useful and
+> why it is checked as soon as possible.
+>=20
+> >=20
+> > >  	     (offset >=3D 0) && (offset <=3D nodeoffset);
+> > >  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
+> > >  		if (depth =3D=3D supernodedepth)
+>=20
+> ...
+>=20
+> > > @@ -690,13 +718,20 @@ int fdt_parent_offset(const void *fdt, int node=
+offset)
+> > >  {
+> > >  #if FDT_PARENT_MAX_DEPTH
+> > >  	int supernode[FDT_PARENT_MAX_DEPTH];
+> > > -	int offset, depth;
+> > > +	int root_offset, offset, depth;
+> > >  #endif
+> > >  	int nodedepth;
+> > > =20
+> > >  #if FDT_PARENT_MAX_DEPTH
+> > >  	FDT_RO_PROBE(fdt);
+> > > =20
+> > > +	root_offset =3D fdt_root_offset(fdt);
+> > > +	if (root_offset < 0)
+> > > +		return root_offset;
+> > > +
+> > > +	if (!nodeoffset)
+> > > +		nodeoffset =3D root_offset;
+> > > +
+> > >  	/*
+> > >  	 * Walk the tree once, remembering the most recent node seen at each
+> > >  	 * depth. On reaching the target node, its parent is the last node
+> > > @@ -708,7 +743,7 @@ int fdt_parent_offset(const void *fdt, int nodeof=
+fset)
+> > >  	 * happens when nodeoffset does not name a node. Fall back in that
+> > >  	 * case, so that the checks below reject it
+> > >  	 */
+> > > -	for (offset =3D 0, depth =3D 0;
+> > > +	for (offset =3D root_offset, depth =3D 0; =20
+> >=20
+> > Same comments as for fdt_get_path().
+>=20
+> Same reason.
+>=20
+> >=20
+> > >  	     offset >=3D 0 && offset <=3D nodeoffset;
+> > >  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
+>=20
+> ...
+>=20
+> > > @@ -390,6 +390,12 @@ int fdt_add_subnode_namelen(void *fdt, int paren=
+toffset,
+> > > =20
+> > >  	FDT_RW_PROBE(fdt);
+> > > =20
+> > > +	if (!parentoffset) {
+> > > +		parentoffset =3D fdt_root_offset(fdt);
+> > > +		if (parentoffset < 0)
+> > > +			return parentoffset;
+> > > +	}
+> > > + =20
+> >=20
+> > Won't fdt_subnode_offset_namelen() already do the equivalent of this?
+>=20
+> We need parentoffset later in the function to insert the subnode at the
+> correct offset. fdt_subnode_offset_namelen() won't help to get this
+> offset.
+
+Ah, right.
+
+>=20
+> >=20
+> > >  	offset =3D fdt_subnode_offset_namelen(fdt, parentoffset, name, name=
+len);
+> > >  	if (offset >=3D 0)
+> > >  		return -FDT_ERR_EXISTS;
+> > > diff --git a/libfdt/libfdt.h b/libfdt/libfdt.h
+> > > index c69a18ed..7a1915a5 100644
+>=20
+> Best regards,
+> Herv=E9
+>=20
+
+--=20
+David Gibson (he or they)	| I'll have my music baroque, and my code
+david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
+				| around.
+http://www.ozlabs.org/~dgibson
+
+--h1R8XSe+HwSrPUsI
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAms0ktwACgkQzQJF27ox
+2Gdsjw/+JTXyLY3ZINLTMMK5X3Ti2KspodR1U55w5rT8C3S6mM++aIuhqBNI/uon
+fF0PRYgdBD0PqnAk05HFyJ6HhP9tty3LqJ1XWSc9koUy0HEYG0JnVX6pSVo2rKLS
+Ob7iIZYL6uFGS3zn3p/T8cxTFYsj4srdi0jZ78XZjtspOKjJVCPBtcA+jREr8vy5
+MYv5WoYG11Gi5Dj8KpqwRk1fHLRnail6iww603TNy/plBUq/Ms/T2zpZi/qSpvy8
+HJ+P4gNwy8o/GkRJK7XhtyH/QQz/ZIxcUNSHYdws/USdlgjMwj2leRW66Eep+UrA
+zF1qJf9on0DL4dUzcmQ7MrGMhWBeTDRfVV0Wu+v+qKZt6d6GFqE8tko2U7FgHQYy
+Vq8s6WCL5TaTLn9IVrqsp9N5cnMix0Y2VnseyY/qmToS8F0sphlRhSNuyy0Pcv/+
+YOkH2b39UVCYV0PcM+L2CBGjr3VnIXUe42qK5v/SOng3+EbXOgG69H1dLeVNYCdb
+woRkbz4fFQxa0YzwYZDXUv8FaVzs9oqNQrnQnxcODlAPt84GUi/U2r1YJLaXuear
+ZU9FX6rFrf+A6Hcr7C49nqG1+7tpADKr3jH7RrNPWFpEtIiaKHqWuFTej4MTqI+f
+7iCCkWnfHkfVxgiodDzH5ph+sYcis9/jACDIABQQ91v35dhS7qY=
+=/gTE
+-----END PGP SIGNATURE-----
+
+--h1R8XSe+HwSrPUsI--

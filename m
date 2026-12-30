@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798632467;
-	b=VP9yffV8JTZEhDfJ5ocA7kDpPMW11PIqGfGOasS24oSrAngcYD6HymJ+HEKua/FMAKiZ
-	 UYjb4nJFwnL10Sh1JNA37+a/ju0QCct8oatWHPwKrirXftq9n1/vz9l3sBg3DDcSpajnP
-	 LkJR/WWfIM36BmaLbqYeW/0RxFW5YHLBQ7T2HpcUzUk04EUEMgMJdESPWDNe+tVJGeUud
-	 EYdh2W9zmtfHS/dXEYx82TZ36qYOTc5lX5pQijudXODqkDkSj5qv4dkY2DubTmWy0I6d6
-	 XD1Rs8HF69W9ZhTAX8TNNO3RdJbDKUtiuch7PozrtzjCt7mQvhBtGW0X87xsU0+5qPQ==
+	t=1798645259;
+	b=j7Wn3yQRW2weRpuoZOU8Mq7n1klrq2w5JZd82RZyUGFPnLZwjimlYTIZD3LqCK36+Pi/
+	 /Ab6s0QqUlpuIqA24jTxnH2WSBHpgqg1PEZ8+TQsXzuYtsyedjnMKlYqAP/hDik3wIF1R
+	 ZI7+xNzt8wD9YRDOYm9YR9IPbS+lwIkqm7wvWj8la1FA8d0p7TGU4vWaO8qZ+DUC3oPZk
+	 FIehnTMq7akvUbjLYC2yEdbfqkrp7qp70WkvZUQ+YpcTTnSoT6ACD+SvNpoUM9JsWFVwf
+	 up3I9FLMrl5OOKe3gTU+n70uig53PNrl0EvFc4+R5kQDID5bFBFU+sEpk2Mj7g44Caw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645259;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=9kgpe6Z80U/wBBBD/Oy7w6dEc2MZUSkrjL5EHceKeB0=;
-	b=k+7BLGaXNPGzBReni2smWiD51JWYAVErqA9YmVC3zUM5muPmTyz4IqszjenSS6K0vaMV
-	 a/LaHXTGhNBdKkD7pr8lXh4NPIWWE4UZWd5ypJwMJhkVhK6X7z533nVtH2b1WrIIaBI7G
-	 a1FNIvlZ4p+NHGuh1whng1HQla+f/YGnsSIlaLrS7Rm+in5GSUvVJtlnZ1PJNllthN2UZ
-	 3g8EWflFYAVZvWY+pq86sR5qXDjrcxX0bIbx+zIAwFI3oTWk2N51/zkjqIJPuvpoh/zaa
-	 6ji4Poh/pyLUvCFHzhDDEwNgdn+Enwt7TUvxG5x+LkgVtfvzIQsVTldbmrqj5o8Ne7w==
+	bh=VXSR2X+Vyd6D9ZhP9mgXhUBYJlCwAybjL7o9QyAjDxc=;
+	b=Me5R5mY+tEi7xaNQeQt+daB7dJxwANHxcxN3AjEu5Z0eeK4hUmGUQ9oWNoth0EUXBfY4
+	 l0NJ+wd6xYuqRhs37lu0X9mHW6VsQrkiscJkL3aO0frxDxtwc8f7+b3oSsTH16wXZ8dsr
+	 87fVHVXq2WW1xv2ucqhibTRj0Tn0KVZxox0SjGZ0OaPeYt1RT7YpC8jq5P69XLw6zgmfP
+	 bxpktlaUTCcK+gW5klLCSj45z6KwkxM9M10LpD7ph1HL9AozAEnZvEr/9frGqgK8W1tKy
+	 Rzzr7Jv+rp+HS+OrW43dhtnOd/gtwgdPk4sM0BL6mRrKXV4GLdWdRVGTe6xVXdRCCrg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C7wcj0/S";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yqVCV6hA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8828606A31F
-	for <devicetree-compiler@vger.kernel.org>; Wed, 30 Dec 2026 12:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8828606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101A3606A31F
+	for <devicetree-compiler@vger.kernel.org>; Wed, 30 Dec 2026 15:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 101A3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C7wcj0/S
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5a89895a1dso133406166b.2
-        for <devicetree-compiler@vger.kernel.org>; Wed, 30 Dec 2026 04:07:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798632465; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yqVCV6hA
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5a7fbba3ecso192716166b.3
+        for <devicetree-compiler@vger.kernel.org>; Wed, 30 Dec 2026 07:40:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798645256; cv=none;
         d=google.com; s=arc-20260327;
-        b=hvCj5r7UQCOzXqwJBDxT3Lrvr0dbEuZfEnwh/RasW9FqE3CLCVzDbNOE9QajSMwCUj
-         xpybk5x5ywfx5MkAe0BXL+mDsn0gFP5d2Frc4mz1iFtCk6NYUoMsnxPV5+DXAJyPmFAv
-         UWX0y8ajYmaLAz5LZsK3Nt3Lxk2bDIOc2G9QHYQUmVDxHadpz+1eU9yQcGR6xrjdq66h
-         IzLW3zpe0a0mveVrKP2/eHdII7bqF1/oP0ID4WbaFgV+py2UIEWoOl08TpIkN/Ev1rAZ
-         9mAEeoKxKceBCZAbSbHD80bYp6GHcGXdOwLVGNKo/IkxOYd4UaHViOQ6ncN/IWDZSVvr
-         /Vcw==
+        b=gkfHyFeYrcu/aO3WivQMeD0ZMHMnH6ThC/y1D/CT3F4DKwTfDdJi8ist7qrA6hhQ60
+         O7krsvcCqBpjNvSQDkSnchaNPlZGu89OomP8AmHAXU5E/gQoaS2BuO1F0zmT/zTJWRnd
+         wKLlSMUxDdlqLkrdI+Aev0iS/DAe/FHHTCO4D0bDFXp9hJfMv6pa+2PjFoEKRj3R0CiC
+         025vyuzOoun5FVz0AEJdBAmSY+B6jEynNiCfve11TWwmSfQdpLFg2dw0qfJbKnGPJ9Wp
+         +yUK4cIussQDPYqtsBS8KFjkfDU6GlPRVF1mSPSfNGU0t+Ui2JEVchXNDhERBpoMzLv5
+         BoLA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=9kgpe6Z80U/wBBBD/Oy7w6dEc2MZUSkrjL5EHceKeB0=;
+        bh=VXSR2X+Vyd6D9ZhP9mgXhUBYJlCwAybjL7o9QyAjDxc=;
         fh=WJI8lIJczBhQxuE5ldt+v9qD5oXHk8BbGNwjbwnRKzM=;
-        b=OWD+unHFNiJoEYp0YXHxMCJlGQyGnpkT3I6cCpua/thT++obqzoyNPsFMhdXeN+m+z
-         5f+X8k7Lym3SPAVuA0R8c1QJ3hKkOWenAFnh6kPHaBMoW+GJy7/nkDkELxqkhcZ2J5uq
-         ernBN82I7nHD5QdFGwQRXlBgTNQEv+1syrhZuJdWXxPApXGVTKagg8bkG/FrqzIN4/44
-         ScEEj93Krvs/UOaxBKBIhs9JJB12OnoEVqbL99mvzzDyjZO0MyEN/7gm0+4Vglvoitx4
-         b/FP5RK6KK2o2sic4gGRXtAP2265cCHxZG0t3sp5qhYutPQ3LyXJ7IwZ88h4B3lGFSxT
-         VhAQ==;
+        b=T+S9FHkjb0MO48wfen1DVza+ny4RpC4yXpVvVFPeSO6SIQFAvYUgljp4c3OiSiR04j
+         L9Lc1vASxMbMzMN7c/JA9rTWnsIV7Kq9fgFK6U1JNZVR87ulrwEYOfIrwGrqtrKI2ezN
+         EmIylwSIUdj8tt3HxnIdBXjAyfRM/cRlvLBzXddnHL18/1dSl+XcF5/ohmmSuzgttPbZ
+         aM4BIebXgXPpBdwTVqm4b2/6ea36GJ29MHrQhd5WD8tKuQpXMjjdfS4goiNe3VSSVxoQ
+         XJkQGz3rST9kUvyih3APtpGe1W4xEKAOdKT+FfCNEkbJ9fWidj7q9eKg/z0IeGxOTfex
+         yueA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798632465; x=1799237265; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798645256; x=1799250056; darn=vger.kernel.org;
         h=content-type:to:subject:message-id:date:from:mime-version:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=9kgpe6Z80U/wBBBD/Oy7w6dEc2MZUSkrjL5EHceKeB0=;
-        b=C7wcj0/S116GG1IuH1MDiDKAJrC3NKn3nQx+pgBgg960Y1wFFmD2dsMnGSkcLGXgaR
-         1Zt6x7jIl+WKosx8yUktrK1tH4n6CR6l513DnP4EttRAIfCW6INRPfhYhboZU4R+zJvC
-         yg93WT/Iea1nyv6rjDMQie7Jx17s22CzmieMQgn5q2HE1UwfhcvKmIF0RfA3FOHhsdra
-         mzHsAkpR9/4UBJsgj5jFuT+07i2WKlbUzKf4GMqS3lASuErq07pkdMdz/IsFcmIIRR12
-         AXEQ46fOUlFp54T1qnWZQnAZGgAQV7pjogog5eqf8X0BlmKN97MwHWbxsybWQaIHluco
-         ptLg==
+        bh=VXSR2X+Vyd6D9ZhP9mgXhUBYJlCwAybjL7o9QyAjDxc=;
+        b=yqVCV6hACeFbIDJoJXx61xEljdM/EtoN+DherZneijNagcoZZxiflJWsuI6Y7BVA2k
+         83/L2cjZcqZDuuy2tYf7w+BxgsQF9fEXR637cjRzxILu85rMyfhcYhOo18Ck4rRiv55J
+         yg/lRbGEG2Ird3SiabZuoVWB5QDtLgls6zviSJvyZhYWoFVB567xmhegvWST/ih1yqC2
+         xqAiOUwyT1hvIzR/1g1aY+Gp0cuFmv4IdaQLfoIcKL6qQiNYvMHqgDWGkdV5VfCBsfNa
+         bM2XVaruifyxs9sFfOeis3wqHL5yRi3kXnvd4DDZJWzerotWGUmVz+e8ydYwgQRmNwo3
+         8W9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798632465; x=1799237265;
+        d=1e100.net; s=20260707; t=1798645256; x=1799250056;
         h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9kgpe6Z80U/wBBBD/Oy7w6dEc2MZUSkrjL5EHceKeB0=;
-        b=Rhqgy1rxW71YbRq2UUmg99tYZrqkTGlVPwdGxQXBqCVAVVrTtSVktze5lyk4O0WC9o
-         zPSCeQHXKwnlnWIGBZmqsm+Vk+tDoZ9GplM7E14MMCeFyYXhCM7loXr0JRNEbSRJBZ0p
-         ntktqNo6NrfIVHoTrTzKS7g7Yyxkt3kPZbTyCcuAOWCYhgMizdPTi5Zc4WEsA63R1K8u
-         xPrTioI02UpaytWJ1rF9UsYqNop37Bgtdkela1/5l6z8XeiuiNe9fP4DFl96E1nHipE2
-         1QV8UasIf01h2+YeHVIh1HiEA/yaWRIhiTsT+IwgIs57/05Uy3K0Gu8OYle7bkyhztXP
-         ZhPw==
-X-Gm-Message-State: AB4q+uGccjQiMYM9lVTI9/WXpRDAkKjytBekFA/J4ovM4NKP0LGi9koz
-	Pn01heX1XQ+PSr80dxGelpBnTMP95OKnvi4taZiWqPmlpcOoKMHzq8fO08fgCGF+ncqAew71K32
-	Lpv08AqU2JBYxeH08SpeKoSGVY47wI9kwoT+6e76JzQ==
-X-Gm-Gg: AZFdTZfXM+s9lp4IR36C6j9PfWQ9pjWlWZyF7SklAirqNoB2C5Nz4zI8s+cGtQsmfIt
-	rqXtFeo0E0+wHbKm/eWhHHqFBmhjzSaAAc5D3pjJqo+/PEJDCQoOEqvi2+veu7DyzKGQqrppGCU
-	DxzA/kr0a6HgK2DjL8S/IOBASeusoNztdi64/h34FyuKcvjT2aA01qoltiYzA1h5EmfCsA4Mf8q
-	BxQxUX2nvWGeJdX5ohWlgZadro94P/eD7qZIR2LUKCPy6vwei96YcfKVopBkzo6ZsqOh0DfeXTM
-	YFG8NqMT+fkGlrAE9v7ShlnTk7RlWJehEogMVeyYtyHsyhv77vD4OlVut7V56ryUR2aChZz26tg
-	3lkaLrMUkQ3xOzlhfWYFDaQXr/wGBgWuWPeVnMbvilpTcIgxQyRdbX6oC
-X-Received: by 2002:a17:907:859c:b0:c56:9465:ea0d with SMTP id
- a640c23a62f3a-c59ea5fd6f6mr1462694766b.4.1798632465049; Wed, 30 Dec 2026
- 04:07:45 -0800 (PST)
+        bh=VXSR2X+Vyd6D9ZhP9mgXhUBYJlCwAybjL7o9QyAjDxc=;
+        b=oAcMtpRGUUvVJ0DRamE6KQdFREF2d1dgubR5TTcnemqP34BJCx5SOtAFYF8c3nZeeS
+         baR15k36F2k7HKTqRzdBHzxbNiWcF2zrm7JiRPuEj5TfUmkmqmqtMBWObb1n8KNGn8PE
+         CH0rzolZyENeUPAHcK86dkzC8DjXam4gPdtJZZbpOi/BgybC8GqCs6dIOHAKAxSiWCA4
+         bDBiqhLIFtHJ4h5fra6xmehiUoTBTlPRimnvxcnp4L2fQBV8NT/MQwunRQEtabCdTReI
+         Cp9N8dEcoXJIL9AHAAjAIOqquPHpe7aufcCLIC9eoSiYCAuWsaIkd5fQ38Ay8c3lumQ4
+         oqQQ==
+X-Gm-Message-State: AB4q+uF0uSyXsoUyLXxaiorKDrB2wgGLj/5vpeiazSM8wwS+JB6B2Fbh
+	WqpdNokuj/ZPPsSmbFaf5dLREtfiyvD14WLvezv19pJv4aUYAanXyERX6K34pldsq1cUg3RpN+w
+	OY0pUqdGSUTLGO3mHY6FpA/sGNrsddID+rmoj/zcOhQ==
+X-Gm-Gg: AZFdTZdRNb5BlrBe4gOukcWnIN7p9wyz31uCGmp9wAjwy4wLPC0JCIDzWUu83Ai0jWW
+	sIe23HLXaqkUu/d3aaxKZ61NKVa5flOzJvX3ZwV0LSLxNbXrOfusd1qJOtLfdb5lC3b2ZxMv71Y
+	sBye1CTYHjd4xUPpFK/um2RJGty5xjwpEnB7b3K7RCtcGyPD+dSedo8BfvvJa+0KrBtZbZFltoL
+	T41+Urkn5vdJ2CZP2X4mXjKKH3tHNjkV1G7rPIjcdyPZqxVMS6/jwkjcR7i74+FfCF5cLqqNoUv
+	fFeVRJHGRuEzt4x/PCxc1v1/8BjlKLhZfK2fi/XBm2IIAKzikxnSZ+Ww/A3c1hAGj05uHHL+kb+
+	sCSk2mblSwdEV8sw64OLnydaBhbcdsrXTetvVKJIaiXdrieB7wmvgPM1w
+X-Received: by 2002:a17:907:3e0b:b0:c59:8939:43e4 with SMTP id
+ a640c23a62f3a-c59ea811697mr1590248366b.19.1798645256126; Wed, 30 Dec 2026
+ 07:40:56 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 30 Dec 2026 07:07:43 -0500
+ Wed, 30 Dec 2026 15:40:55 +0000
 X-Mailing-List: devicetree-compiler@vger.kernel.org
 List-Id: <devicetree-compiler.vger.kernel.org>
 List-Post: <mailto:devicetree-compiler@vger.kernel.org>
@@ -102,10 +102,10 @@ List-Owner: <mailto:devicetree-compiler+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: suoyu suoyu <suoyusuoyu223@gmail.com>
-Date: Wed, 30 Dec 2026 07:07:43 -0500
-X-Gm-Features: Aa3M54pNGvVA7ZFJVfEmew8xBy0BRDTjSxEqUuYLDt406oJXqWzejryz33voVRc
-Message-ID: <CADSKtn_EfuVthjvJ0sBh-JuLCuRoZY9LC2PhiFiaM=5xDFNFdQ@mail.gmail.com>
-Subject: [PATCH] libfdt: avoid rescanning properties in phandle lookups
+Date: Wed, 30 Dec 2026 15:40:55 +0000
+X-Gm-Features: Aa3M54q6paMEP5xFLs3MSwd5wyYnSDTSlCUnvPpFU6hRB1xX06LhMbx2Ac0zqTA
+Message-ID: <CADSKtn80CCQQp0HhpQ06pkV7NEwYORk3toGd9EW_mVjut64ybw@mail.gmail.com>
+Subject: [PATCH v2] libfdt: avoid rescanning properties in phandle lookups
 To: devicetree-compiler@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
@@ -138,6 +138,9 @@ the DTC tree1 tests under an emulated Linux guest.
 Assisted-by: Codex:GPT-6
 Signed-off-by: suoyu <suoyusuoyu223@gmail.com>
 ---
+v2: Resend with shorter diff headers and context to prevent mail
+    wrapping. No code or commit message changes.
+
  libfdt/fdt.c             | 23 +++++++---
  libfdt/fdt_ro.c          | 96 +++++++++++++++++++++++++---------------
  libfdt/libfdt_internal.h |  1 +
@@ -145,11 +148,10 @@ Signed-off-by: suoyu <suoyusuoyu223@gmail.com>
  4 files changed, 121 insertions(+), 42 deletions(-)
 
 diff --git a/libfdt/fdt.c b/libfdt/fdt.c
-index c7cedfba7815b9da2b6714cbee76008446bcb3e5..c3492a72a820e2451bf18b96678d5125aa33ed8a
-100644
+index c7cedfba7815..c3492a72a820 100644
 --- a/libfdt/fdt.c
 +++ b/libfdt/fdt.c
-@@ -277,15 +277,12 @@ int fdt_check_prop_offset_(const void *fdt, int offset)
+@@ -277,15 +277,12 @@ int fdt_check_prop_offset_
  	return offset;
  }
 
@@ -168,7 +170,7 @@ index c7cedfba7815b9da2b6714cbee76008446bcb3e5..c3492a72a820e2451bf18b96678d5125
  	do {
  		offset = nextoffset;
  		tag = fdt_next_tag(fdt, offset, &nextoffset);
-@@ -314,9 +311,23 @@ int fdt_next_node(const void *fdt, int offset, int *depth)
+@@ -314,9 +311,23 @@ int fdt_next_node
  		}
  	} while (tag != FDT_BEGIN_NODE);
 
@@ -193,11 +195,10 @@ index c7cedfba7815b9da2b6714cbee76008446bcb3e5..c3492a72a820e2451bf18b96678d5125
  {
  	int depth = 0;
 diff --git a/libfdt/fdt_ro.c b/libfdt/fdt_ro.c
-index 05903e39b9a885923e59eac4059e3318afc2922b..c38331622ef10e9d0a7ad8164ce6939595827008
-100644
+index 05903e39b9a8..c38331622ef1 100644
 --- a/libfdt/fdt_ro.c
 +++ b/libfdt/fdt_ro.c
-@@ -121,27 +121,67 @@ static int fdt_string_eq_(const void *fdt, int stroffset,
+@@ -121,27 +121,67 @@ static int fdt_string_eq_
  	return p && (slen == len) && (memcmp(p, s, len) == 0);
  }
 
@@ -277,7 +278,7 @@ index 05903e39b9a885923e59eac4059e3318afc2922b..c38331622ef10e9d0a7ad8164ce69395
 
  	if (phandle)
  		*phandle = max;
-@@ -522,19 +562,11 @@ const void *fdt_getprop(const void *fdt, int nodeoffset,
+@@ -522,18 +562,10 @@ const void *fdt_getprop
 
  uint32_t fdt_get_phandle(const void *fdt, int nodeoffset)
  {
@@ -300,9 +301,7 @@ index 05903e39b9a885923e59eac4059e3318afc2922b..c38331622ef10e9d0a7ad8164ce69395
 +	return fdt_scan_phandle_(fdt, &cursor);
  }
 
- static const void *fdt_path_getprop_namelen(const void *fdt, const char *path,
-@@ -761,27 +793,19 @@ int fdt_node_offset_by_prop_value(const void
-*fdt, int startoffset,
+@@ -761,26 +793,18 @@ int fdt_node_offset_by_prop_value
 
  int fdt_node_offset_by_phandle(const void *fdt, uint32_t phandle)
  {
@@ -333,28 +332,21 @@ index 05903e39b9a885923e59eac4059e3318afc2922b..c38331622ef10e9d0a7ad8164ce69395
 +	return offset;
  }
 
- int fdt_stringlist_contains(const char *strlist, int listlen, const char *str)
 diff --git a/libfdt/libfdt_internal.h b/libfdt/libfdt_internal.h
-index eefea2a3ccf37f160a2ee4d218eed684f5a79808..5c8554ba0dfe2d213d6739769647ddbeed9b6022
-100644
+index eefea2a3ccf3..5c8554ba0dfe 100644
 --- a/libfdt/libfdt_internal.h
 +++ b/libfdt/libfdt_internal.h
-@@ -22,6 +22,7 @@ int32_t fdt_ro_probe_(const void *fdt);
+@@ -22,4 +22,5 @@ int32_t fdt_ro_probe_
 
  int fdt_check_node_offset_(const void *fdt, int offset);
  int fdt_check_prop_offset_(const void *fdt, int offset);
 +int fdt_next_node_(const void *fdt, int *cursor, int *depth);
 
- const char *fdt_find_string_len_(const char *strtab, int tabsize,
-const char *s,
- 				 int s_len);
 diff --git a/tests/get_phandle.c b/tests/get_phandle.c
-index 157b522d07f3f136b108bb852c1f110fa571bfe6..069487a6c2cda131b366f3b78696ceddc513528c
-100644
+index 157b522d07f3..069487a6c2cd 100644
 --- a/tests/get_phandle.c
 +++ b/tests/get_phandle.c
-@@ -51,6 +51,48 @@ static void check_phandle_unique(const void *fdt,
-uint32_t checkhandle)
+@@ -51,6 +51,48 @@ static void check_phandle_unique
  	}
  }
 
@@ -403,7 +395,7 @@ uint32_t checkhandle)
  int main(int argc, char *argv[])
  {
  	uint32_t max, phandle;
-@@ -82,6 +124,7 @@ int main(int argc, char *argv[])
+@@ -82,6 +124,7 @@ int main
  		FAIL("failed to generate phandle: %d", err);
 
  	check_phandle_unique(fdt, phandle);
